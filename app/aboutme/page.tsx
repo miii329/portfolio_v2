@@ -84,6 +84,10 @@ export default function page() {
                   <SkillIcon src="/image/skill/elephant.png" alt="PostgreSQL" />
                   <SkillIcon src="/image/skill/neon.png" alt="Neon" />
                   <SkillIcon src="/image/skill/vercel.png" alt="Vercel" />
+                  <SkillIcon
+                    src="/image/skill/cloudflare.svg"
+                    alt="Cloudflare"
+                  />
                   <SkillIcon src="/image/skill/Wordpress.png" alt="WordPress" />
                   <SkillIcon
                     src="/image/skill/microCMS.png"
