@@ -129,8 +129,21 @@
     order: -1;
   }
 
+  /* スマホでは枠は付けず、左右の余白だけ Products のカードの内側とそろえて幅を合わせる */
+  .item {
+    padding: 0 15px;
+  }
+
   .item + .item {
     margin-top: 40px;
     padding-top: 40px;
+  }
+
+  .image {
+    border-radius: 10px;
+  }
+
+  .body {
+    padding: 0 6px;
   }
 }
