@@ -5,38 +5,48 @@ import styles from "./ClientList.module.css";
 type Client = {
   name: string;
   src: string;
-  shadow?: boolean;
-  padding?: string;
+  /** ロゴの表示幅（px）。横長・縦長でバランスを取る */
+  width?: number;
 };
 
+// 明るい背景の帯に置くので、ロゴは元の色のまま使う
+// （TK Source は白い背景を消したもの、イノベイティアは白いロゴを濃い色にしたものを on-light に用意）
 const clients: Client[] = [
-  { name: "合同会社 TK Source", src: "/image/clients/tk.webp", padding: "4px" },
+  { name: "合同会社 TK Source", src: "/image/clients/on-light/tk.png", width: 70 },
   { name: "株式会社spreadwith", src: "/image/clients/spread_with.png" },
   { name: "春田法律事務所", src: "/image/clients/haruta.svg" },
   { name: "株式会社DPパートナーズ", src: "/image/clients/dp.png" },
-  { name: "Birthday自由が丘", src: "/image/clients/bir-thday.avif" },
-  { name: "ANIMEK", src: "/image/clients/animek.png", padding: "60px" },
-  { name: "株式会社イノベイティア", src: "/image/clients/innovatia.svg", shadow: true },
+  { name: "Birthday自由が丘", src: "/image/clients/bir-thday.avif", width: 150 },
+  { name: "ANIMEK", src: "/image/clients/animek.png", width: 90 },
+  { name: "株式会社イノベイティア", src: "/image/clients/on-light/innovatia.svg" },
   { name: "合同会社ontheway", src: "/image/clients/ontheway.webp" },
 ];
 
-const marqueeClients = [...clients, ...clients];
+// 2段目は並びを逆にして、上下で同じロゴが並ばないようにする
+const rows = [
+  { clients, reverse: false },
+  { clients: [...clients].reverse(), reverse: true },
+];
 ---
 
-<div class={styles.marquee} aria-label="Client list marquee">
-  <ul class={styles.clients_list}>
-    {
-      marqueeClients.map((client) => (
-        <li class={styles.clients_item} style={`padding: ${client.padding ?? "50px"}`}>
-          <LocalImage
-            src={client.src}
-            alt={client.name}
-            width={300}
-            height={200}
-            class={`${styles.clients_image} ${client.shadow ? styles.shadowed : ""}`}
-          />
-        </li>
-      ))
-    }
-  </ul>
+<div class={styles.marquee}>
+  {
+    rows.map((row) => (
+      <div class={styles.row}>
+        {/* 途切れずにつながるよう同じ並びを2回続け、半分ずらしたところでループさせる */}
+        <ul class={`${styles.track} ${row.reverse ? styles.reverse : ""}`}>
+          {[...row.clients, ...row.clients].map((client, index) => (
+            <li class={styles.item} aria-hidden={index >= row.clients.length ? "true" : undefined}>
+              <LocalImage
+                src={client.src}
+                alt={index >= row.clients.length ? "" : client.name}
+                width={client.width ?? 180}
+                class={styles.logo}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
 </div>

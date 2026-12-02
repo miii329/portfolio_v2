@@ -115,6 +115,11 @@ const GA_ID = "G-5015YP6RV0";
         { threshold: 0.1 }
       );
       document.querySelectorAll("[data-slide-in]").forEach((el) => observer.observe(el));
+
+      // フッターの © の年を、見ている時点の年にする（年をまたいで再ビルドしていなくても最新になる）
+      document.querySelectorAll("[data-current-year]").forEach((el) => {
+        el.textContent = String(new Date().getFullYear());
+      });
     </script>
   </body>
 </html>

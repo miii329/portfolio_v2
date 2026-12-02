@@ -1,0 +1,61 @@
+---
+// トップページ用のお知らせ一覧。左に見出し、右に記事を画像と文章を左右交互に並べる
+import SlideIn from "@/components/SlideIn.astro";
+import type { News } from "@/libs/microcms";
+import { cmsImage } from "@/libs/image";
+import { formatDate } from "@/libs/utils";
+import { ArrowRight } from "lucide-react";
+import Category from "@/components/Category";
+import styles from "./index.module.css";
+
+type Props = {
+  news: News[];
+  /** サムネイルがないときの画像の URL */
+  noImage: string;
+};
+
+const { news, noImage } = Astro.props;
+
+---
+
+<div class={styles.layout}>
+  <div class={styles.heading}>
+    <h2 class={`${styles.title} font-barlow`}>Latest<br />News</h2>
+    <p class={styles.subtitle}>お知らせ</p>
+    <a href="/news" class={`${styles.more} ${styles.all}`}>
+      <span class="font-barlow">View all</span>
+      <ArrowRight size={20} />
+    </a>
+  </div>
+
+  <ul class={styles.list}>
+    {
+      news.map((article, index) => (
+        <SlideIn as="li" class={styles.item} delay={0.2 + index * 0.1}>
+          <a href={`/news/${article.id}`} class={styles.link}>
+            <div class={styles.body}>
+              <p class={styles.meta}>
+                <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+                <Category categories={article.categories} tone="dark" />
+              </p>
+              <h3 class={styles.article_title}>{article.title}</h3>
+              {article.description && <p class={styles.description}>{article.description}</p>}
+              <span class={styles.more}>
+                <span class="font-barlow">Read more</span>
+                <ArrowRight size={20} />
+              </span>
+            </div>
+            <div class={styles.image}>
+              <img
+                src={article.thumbnail ? cmsImage(article.thumbnail.url, 800) : noImage}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+        </SlideIn>
+      ))
+    }
+  </ul>
+</div>

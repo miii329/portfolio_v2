@@ -1,20 +1,50 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import styles from "@/styles/pages/home.module.css";
-import NewsList from "@/components/NewsList";
-import ButtonLink from "@/components/ButtonLink";
+import NewsFeature from "@/components/NewsFeature/index.astro";
 import ClientList from "@/components/ClientList.astro";
 import SlideIn from "@/components/SlideIn.astro";
 import LocalImage from "@/components/LocalImage.astro";
+import MarqueeText from "@/components/MarqueeText/index.astro";
 import SplitText from "@/components/SplitText";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { TOP_NEWS_LIMIT } from "@/constants";
 import { getNewsList } from "@/libs/microcms";
 import { noImageSrc } from "@/libs/assets";
 
-const noImage = await noImageSrc(400);
+const noImage = await noImageSrc(800);
 
 const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
+
+const concepts = [
+  {
+    title: "デザインから実装まで",
+    text: "デザインも分かるエンジニアとして、アプリ・Web・LP制作のデザインから実装まで幅広く承っています。",
+  },
+  {
+    title: "理想をともに考える",
+    text: "依頼者の描く理想をともに考え、デザインと技術の両面から最適な解決策を提案することを心がけています。",
+  },
+  {
+    title: "意思決定をスムーズに",
+    text: "制作過程における「決めること」の多さは、ご依頼者様にとって大きな負担になりがちです。だからこそ「よき相談相手」として具体的な提案を行い、意思決定をスムーズにサポートします。",
+  },
+];
+
+const products = [
+  {
+    name: "Find Good",
+    url: "https://find-good.vmworks.workers.dev",
+    image: "/image/products/find-good.png",
+    text: "スキルを持って個人で働くクリエイターと、その力を必要としている人・企業をつなぐサービスです。",
+  },
+  {
+    name: "KnowMe",
+    url: "https://know-me.vmworks.workers.dev",
+    image: "/image/products/know-me.png",
+    text: "SNSも作品も、ひとつのプロフィールに。リンクと写真を並べて、自分らしいページをつくれるサービスです。",
+  },
+];
 ---
 
 <Layout>
@@ -39,79 +69,94 @@ const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
     </section>
 
     <div class="bg-black">
-      <section class={`inner pt-[160px]! ${styles.news}`}>
-        <SlideIn>
-          <div class={styles.news_base}>
-            <h2 class={`${styles.news_title} font-barlow`}>News</h2>
-            <NewsList news={news.contents} noImage={noImage} />
-            <div class={styles.news_button}>
-              <ButtonLink href="/news">View more</ButtonLink>
-            </div>
-          </div>
-        </SlideIn>
-      </section>
-    </div>
-
-    <div class="bg-black">
       <section class={`inner ${styles.concept}`}>
         <SlideIn>
-          <div class={styles.concept_content}>
-            <div class={styles.concept_content_left}>
+          <div class={styles.concept_layout}>
+            <div class={styles.concept_heading}>
               <h2 class="section_title font-barlow">Concept</h2>
               <h3>方針</h3>
-              <p class={styles.concept_text}>
-                デザインも分かるエンジニアとして、アプリ・Web・LP制作のデザインから実装まで幅広く承っています。
-                <br />
-                依頼者の描く理想をともに考え、デザインと技術の両面から最適な解決策を提案することを心がけています。
-                <br />
-                制作過程における「決めること」の多さは、ご依頼者様にとって大きな負担になりがちです。
-                <br />
-                だからこそ、私は「よき相談相手」として、具体的な提案を行い、意思決定をスムーズにサポートすることを心がけています。
-              </p>
             </div>
 
-            <div class={styles.concept_content_right}>
-              <LocalImage src="/image/design.png" alt="" width={240} height="240" />
+            <div>
+              <p class={styles.concept_lead}>
+                デザインと技術の両面から、
+                <br />
+                「よき相談相手」に。
+              </p>
+
+              <ol class={styles.concept_list}>
+                {
+                  concepts.map((item, index) => (
+                    <li class={styles.concept_item}>
+                      <span class={`${styles.concept_number} font-barlow`}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <p class={styles.concept_title}>{item.title}</p>
+                        <p class={styles.concept_text}>{item.text}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ol>
             </div>
           </div>
         </SlideIn>
       </section>
     </div>
 
-    <div class="bg-black">
-      <section class={`inner ${styles.aboutme}`}>
+    <div class="bg-black pb-[160px]! max-md:pb-[100px]!">
+      <section class={`inner ${styles.products}`}>
         <SlideIn>
-          <div class={styles.aboutme_content}>
-            <div class={styles.aboutme_content_left}>
-              <LocalImage
-                src="/image/photo-of-me.png"
-                alt=""
-                width={264}
-                height="298"
-                style="background: transparent; object-fit: contain;"
-              />
-            </div>
-            <div class={styles.aboutme_content_right}>
-              <h2 class="section_title font-barlow">About me</h2>
-              <h3>私について</h3>
-              <p>
-                Web制作会社や広告制作会社で2年ほどWeb開発業務に従事し、現在は自社プロダクトの開発・改善に携わっています。アプリケーション開発だけでなく、データ分析や基盤周りなど、幅広いエンジニアリング業務に取り組んでいます。
-                <br />
-                <br />
-                Github:
-                <a href="https://github.com/miii329" target="_blank" rel="noopener noreferrer">
-                  https://github.com/miii329
-                </a>
+          <div class={styles.products_layout}>
+            <div class={styles.products_heading}>
+              <h2 class="section_title font-barlow">Products</h2>
+              <h3>自社サービス</h3>
+              <p class={styles.products_lead}>
+                受託制作のかたわら、自社サービスの企画・デザイン・開発・運営を行っています。
               </p>
             </div>
+
+            <ul class={styles.products_list}>
+              {
+                products.map((product) => (
+                  <li>
+                    <a
+                      href={product.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class={styles.products_card}
+                    >
+                      <div class={styles.products_image}>
+                        <LocalImage src={product.image} alt="" width={480} height="252" />
+                      </div>
+                      <div class={styles.products_body}>
+                        <p class={`${styles.products_name} font-barlow`}>{product.name}</p>
+                        <p class={styles.products_text}>{product.text}</p>
+                        <span class={`${styles.products_more} font-barlow`}>
+                          Visit site
+                          <ArrowUpRight size={18} />
+                        </span>
+                      </div>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
           </div>
         </SlideIn>
       </section>
     </div>
 
-    <div class="bg-black">
+    <div class={styles.clients_band}>
+      {/* 帯と同じ色の大きな英字を、帯の上端に乗せて流す */}
+      <MarqueeText
+        words={["DESIGN", "ENGINEERING", "PRODUCT"]}
+        class={styles.clients_marquee}
+        color="var(--clients-band)"
+      />
       <SlideIn>
-        <section class={`inner ${styles.clients} pt-[160px]!`}>
+        <section class={`inner ${styles.clients} py-[160px]! max-md:py-[100px]!`}>
           <h2 class="section_title leading-none pb-[16px]! font-barlow">SELECTED CLIENTS</h2>
           <h3>お取引・協業実績</h3>
           <ClientList />
@@ -120,34 +165,12 @@ const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
     </div>
 
     <div class="bg-black">
-      <section class={`inner ${styles.service} pb-[160px]!`}>
-        <SlideIn>
-          <h2 class="section_title font-barlow">Service</h2>
-          <h3>できること</h3>
-
-          <ul class={styles.service_list}>
-            <li>
-              <LocalImage src="/image/HPLP.png" alt="HP/LP/アプリ制作" width={300} height="200" />
-              <p>HP/LP/アプリ制作</p>
-            </li>
-            <li>
-              <LocalImage src="/image/Banner.png" alt="バナー制作" width={300} height="200" />
-              <p>バナー制作</p>
-            </li>
-            <li>
-              <LocalImage src="/image/UIUX.png" alt="UIUX改善" width={300} height="200" />
-              <p>UIUX改善</p>
-            </li>
-            <li>
-              <LocalImage src="/image/Maintenance.png" alt="保守運用管理" width={300} height="200" />
-              <p>保守運用管理</p>
-            </li>
-          </ul>
-        </SlideIn>
+      <section class="inner py-[160px]! max-md:py-[100px]!">
+        <NewsFeature news={news.contents} noImage={noImage} />
       </section>
     </div>
 
-    <section class="inner relative overflow-hidden flex items-center justify-center py-[160px]!">
+    <section class="inner relative overflow-hidden flex items-center justify-center py-[160px]! max-md:py-[100px]!">
       <SlideIn>
         <div class={"relative z-10 bg-white text-black py-[30px]! px-[50px]! rounded-lg " + styles.contactBox}>
           <a href="/contact" rel="noopener noreferrer">

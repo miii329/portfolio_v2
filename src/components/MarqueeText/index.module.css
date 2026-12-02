@@ -1,0 +1,49 @@
+.marquee {
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee linear infinite;
+}
+
+.word {
+  display: inline-flex;
+  align-items: center;
+  font-size: 160px;
+  font-weight: bold;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--marquee-color, rgb(255 255 255 / 0.12));
+}
+
+.mark {
+  margin: 0 0.35em;
+  font-size: 0.5em;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 動きを減らす設定の人には流さない */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+/* SP */
+@media (max-width: 767px) {
+  .word {
+    font-size: 90px;
+  }
+}
