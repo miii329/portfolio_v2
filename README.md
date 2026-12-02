@@ -16,8 +16,8 @@ Astro + React + microCMS で作ったポートフォリオサイトです。Clou
 Node.js 22.23.4 以上が必要です（`.node-version` / `.tool-versions`）。
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 `.env.local` に次の値を入れてください。
@@ -32,16 +32,16 @@ HUBSPOT_FORM_ID=
 ## デプロイ（Cloudflare Workers）
 
 ```bash
-npm run deploy
+pnpm run deploy
 ```
 
 初回は Cloudflare にシークレットを登録してください。
 
 ```bash
-npx wrangler secret put MICROCMS_SERVICE_DOMAIN
-npx wrangler secret put MICROCMS_API_KEY
-npx wrangler secret put HUBSPOT_PORTAL_ID
-npx wrangler secret put HUBSPOT_FORM_ID
+pnpm wrangler secret put MICROCMS_SERVICE_DOMAIN
+pnpm wrangler secret put MICROCMS_API_KEY
+pnpm wrangler secret put HUBSPOT_PORTAL_ID
+pnpm wrangler secret put HUBSPOT_FORM_ID
 ```
 
 ## microCMS の更新を反映するには

@@ -2,6 +2,7 @@
   "name": "portfolio_v2",
   "version": "0.2.0",
   "private": true,
+  "packageManager": "pnpm@10.15.0",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -33,5 +34,11 @@
     "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3",
     "wrangler": "^4.170.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
   }
 }
