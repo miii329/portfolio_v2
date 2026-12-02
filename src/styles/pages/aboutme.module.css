@@ -14,11 +14,40 @@
   margin-top: 30px;
 }
 
-.skills {
+.card {
   background-color: var(--color-white);
   color: var(--color-black);
   border-radius: 10px;
   padding: 80px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.profile_photo {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+.profile_text {
+  flex: 1;
+}
+
+.profile_text h3 {
+  margin-bottom: 20px;
+}
+
+.profile_text p + p {
+  margin-top: 20px;
+}
+
+.profile_text a {
+  text-decoration: underline;
+  word-break: break-all;
 }
 
 .skills h3 {
@@ -46,7 +75,16 @@
 
 /* スマホ用 */
 @media screen and (max-width: 767px) {
-  .skills {
+  .card {
     padding: 60px 35px;
+  }
+
+  .profile {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .profile_photo {
+    width: 200px;
   }
 }
