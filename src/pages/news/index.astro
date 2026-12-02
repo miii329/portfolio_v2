@@ -1,0 +1,12 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import NewsArchive from "@/components/NewsArchive.astro";
+import { NEWS_LIST_LIMIT } from "@/constants";
+import { getNewsList } from "@/libs/microcms";
+
+const newsList = await getNewsList({ limit: NEWS_LIST_LIMIT });
+---
+
+<Layout>
+  <NewsArchive news={newsList.contents} totalCount={newsList.totalCount} />
+</Layout>

@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import styles from "@/styles/pages/contact.module.css";
+import SlideIn from "@/components/SlideIn.astro";
+import ContactForm from "@/components/ContactForm";
+import { HUBSPOT_PORTAL_ID } from "astro:env/server";
+---
+
+<Layout>
+  <!-- HubSpot トラッキング（hubspotutk を取得するため Contact ページ限定） -->
+  <script
+    slot="head"
+    is:inline
+    async
+    defer
+    id="hs-script-loader"
+    src={`https://js.hs-scripts.com/${HUBSPOT_PORTAL_ID}.js`}
+  ></script>
+
+  <section class={styles.contact}>
+    <div class={`inner ${styles.contact_content}`}>
+      <SlideIn>
+      <h2
+        class={`${styles.contact_title} font-barlow`}
+      >
+        Contact
+      </h2>
+      </SlideIn>
+      <SlideIn delay={0.8}>
+        <div class={styles.form_base}>
+          <SlideIn delay={1.2}>
+            <p class={styles.contact_description}>
+              ご質問、ご相談は下記フォームよりお問い合わせください。
+              <br />
+              内容確認後、ご連絡致します。
+            </p>
+          </SlideIn>
+          <ContactForm client:load />
+        </div>
+      </SlideIn>
+    </div>
+  </section>
+</Layout>

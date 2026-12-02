@@ -1,0 +1,57 @@
+---
+// 制作実績一覧（/works と /works/p/[current] で共通）
+import styles from "@/styles/pages/works.module.css";
+import SlideIn from "@/components/SlideIn.astro";
+import Pagination from "@/components/Pagination";
+import type { Works } from "@/libs/microcms";
+import { cmsImage, NO_IMAGE } from "@/libs/image";
+
+type Props = {
+  works: Works[];
+  totalCount: number;
+  current?: number;
+};
+
+const { works, totalCount, current } = Astro.props;
+---
+
+<section class={styles.works}>
+  <div class={`inner ${styles.works_content}`}>
+    <SlideIn>
+      <h2 class={`${styles.works_title} font-barlow`}>Works</h2>
+    </SlideIn>
+
+    <SlideIn delay={0.8}>
+      <ul class={styles.news_list}>
+        {
+          works.map((work, index) => (
+            <SlideIn as="li" class={styles.works_item} delay={1.2 + index * 0.1}>
+              <a class="md:gap-12.5" href={`/works/${work.id}`}>
+                <div class={styles["works__item-images"]}>
+                  <div class={styles.works_image}>
+                    <img
+                      src={work.workImage ? cmsImage(work.workImage.url, 600) : NO_IMAGE}
+                      alt={work.workImage ? work.title : "No Image"}
+                      class={`md:max-w-none h-50 ${styles.works_image}`}
+                      width="300"
+                      height="200"
+                      loading="lazy"
+                      decoding="async"
+                      style="object-fit: contain;"
+                    />
+                  </div>
+                </div>
+                <div class={styles["works__item-detail"]}>
+                  <h3>{work.title}</h3>
+                  <h4 class="text-(--color-gray2)">{work.subtitle}</h4>
+                  <p class="mt-2.5!">{work.summary}</p>
+                </div>
+              </a>
+            </SlideIn>
+          ))
+        }
+        <Pagination totalCount={totalCount} current={current} />
+      </ul>
+    </SlideIn>
+  </div>
+</section>

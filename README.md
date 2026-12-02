@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Visionary Mate
 
-## Getting Started
+Astro + React + microCMS で作ったポートフォリオサイトです。Cloudflare Workers にデプロイします。
 
-First, run the development server:
+## 構成
+
+- **Astro**：ページはビルド時に静的生成（microCMS の記事も含む）
+- **React**：動きのある部品だけ島（island）として読み込み（メニュー・検索欄・問い合わせフォーム）
+- **リクエスト時に処理するもの**（Cloudflare Workers 上）
+  - `/news/search`：ニュース検索
+  - `/api/contact`：問い合わせフォームの送信（HubSpot に送る）
+- **スタイル**：Tailwind CSS v4 + CSS Modules
+
+## 開発
+
+Node.js 22.23.4 以上が必要です（`.node-version` / `.tool-versions`）。
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env.local` に次の値を入れてください。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+MICROCMS_SERVICE_DOMAIN=
+MICROCMS_API_KEY=
+HUBSPOT_PORTAL_ID=
+HUBSPOT_FORM_ID=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## デプロイ（Cloudflare Workers）
 
-## Learn More
+```bash
+npm run deploy
+```
 
-To learn more about Next.js, take a look at the following resources:
+初回は Cloudflare にシークレットを登録してください。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx wrangler secret put MICROCMS_SERVICE_DOMAIN
+npx wrangler secret put MICROCMS_API_KEY
+npx wrangler secret put HUBSPOT_PORTAL_ID
+npx wrangler secret put HUBSPOT_FORM_ID
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## microCMS の更新を反映するには
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+記事ページは静的生成なので、microCMS で記事を公開・更新したら再ビルドが必要です。
+Cloudflare の Workers Builds（Git 連携）を使い、microCMS の Webhook からデプロイフックを呼ぶと自動で反映されます。

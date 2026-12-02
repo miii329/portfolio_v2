@@ -1,0 +1,16 @@
+---
+// .astro ページ用の SlideIn（React コンポーネント内では SlideIn.tsx を使う）
+import styles from "./SlideIn.module.css";
+
+type Props = {
+  class?: string;
+  delay?: number; // アニメーションを遅らせる時間（秒）
+  as?: "div" | "li" | "dl" | "section";
+};
+
+const { class: className = "", delay = 0, as: Tag = "div" } = Astro.props;
+---
+
+<Tag data-slide-in class={`${styles.slideIn} ${className}`} style={`transition-delay: ${delay}s`}>
+  <slot />
+</Tag>

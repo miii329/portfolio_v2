@@ -1,0 +1,13 @@
+---
+import styles from "./index.module.css";
+import Menu from "../Menu";
+---
+
+<header class={styles.header}>
+  <div class={styles.header_content}>
+    <h1 class={`${styles.header_title} font-barlow`}>
+      <a href="/">Visionary Mate</a>
+    </h1>
+    <Menu client:load />
+  </div>
+</header>

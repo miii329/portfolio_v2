@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import styles from "@/styles/pages/works-detail.module.css";
+import ButtonLink from "@/components/ButtonLink";
+import { getAllWorks, type Works } from "@/libs/microcms";
+import { cmsImage, NO_IMAGE } from "@/libs/image";
+
+export const getStaticPaths = (async () => {
+  const works = await getAllWorks();
+  return works.map((work) => ({ params: { slug: work.id }, props: { work } }));
+}) satisfies GetStaticPaths;
+
+const { work } = Astro.props as { work: Works };
+const description = work.summary ?? `${work.title} | Visionary Mate`;
+const fill = "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;";
+---
+
+<Layout
+  title={work.title}
+  description={description}
+  ogType="article"
+  ogImage={work.workImage && {
+    url: work.workImage.url,
+    width: work.workImage.width ?? 1200,
+    height: work.workImage.height ?? 630,
+    alt: work.title,
+  }}
+>
+  <section class={styles.works}>
+    <div class={`inner ${styles.works_content}`}>
+      <h2 class={`${styles.works_title} font-barlow`}>Works</h2>
+      <div class={styles.works_base}>
+        <h3 class="text-[24px]!">{work.title}</h3>
+        <h4 class={styles["works__item-subtitle"]}>{work.subtitle}</h4>
+        <div class={styles.works_image}>
+          <img
+            src={work.workImage ? cmsImage(work.workImage.url, 1536) : NO_IMAGE}
+            alt={work.workImage ? work.title : "No Image"}
+            style={fill}
+          />
+        </div>
+        <div class={styles.body} set:html={work.body ?? ""} />
+        <div class={styles.works_button}>
+          <ButtonLink href="/works">Works一覧へ</ButtonLink>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

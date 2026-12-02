@@ -1,0 +1,164 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import styles from "@/styles/pages/home.module.css";
+import NewsList from "@/components/NewsList";
+import ButtonLink from "@/components/ButtonLink";
+import ClientList from "@/components/ClientList";
+import SlideIn from "@/components/SlideIn.astro";
+import SplitText from "@/components/SplitText";
+import { ArrowRight } from "lucide-react";
+import { TOP_NEWS_LIMIT } from "@/constants";
+import { getNewsList } from "@/libs/microcms";
+
+const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
+---
+
+<Layout>
+  <div>
+    <section class={`inner ${styles.fv}`}>
+      <div class={styles.fv_content}>
+        <h1 class={`${styles.fv_title} font-barlow leading-[1]`}>
+          <SplitText text="Visionary" delayOffset={0.3} />
+          <br />
+          <SplitText text="Mate" delayOffset={0.8} />
+        </h1>
+        <p class={styles.fv_subtitle + " mt-[16px]!"}>
+          ニーズを形にする、
+          <br class="sm:hidden" />
+          WEB制作とアプリ開発。
+        </p>
+        <div class={styles.fv_lead}>
+          <p class="whitespace-nowrap">あなたのビジョンを、</p>
+          <p class="whitespace-nowrap">デジタルの力で形にする。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-black">
+      <section class={`inner pt-[160px]! ${styles.news}`}>
+        <SlideIn>
+          <div class={styles.news_base}>
+            <h2 class={`${styles.news_title} font-barlow`}>News</h2>
+            <NewsList news={news.contents} />
+            <div class={styles.news_button}>
+              <ButtonLink href="/news">View more</ButtonLink>
+            </div>
+          </div>
+        </SlideIn>
+      </section>
+    </div>
+
+    <div class="bg-black">
+      <section class={`inner ${styles.concept}`}>
+        <SlideIn>
+          <div class={styles.concept_content}>
+            <div class={styles.concept_content_left}>
+              <h2 class="section_title font-barlow">Concept</h2>
+              <h3>方針</h3>
+              <p class={styles.concept_text}>
+                デザインも分かるエンジニアとして、アプリ・Web・LP制作のデザインから実装まで幅広く承っています。
+                <br />
+                依頼者の描く理想をともに考え、デザインと技術の両面から最適な解決策を提案することを心がけています。
+                <br />
+                制作過程における「決めること」の多さは、ご依頼者様にとって大きな負担になりがちです。
+                <br />
+                だからこそ、私は「よき相談相手」として、具体的な提案を行い、意思決定をスムーズにサポートすることを心がけています。
+              </p>
+            </div>
+
+            <div class={styles.concept_content_right}>
+              <img src="/image/design.png" alt="" width="240" height="240" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </SlideIn>
+      </section>
+    </div>
+
+    <div class="bg-black">
+      <section class={`inner ${styles.aboutme}`}>
+        <SlideIn>
+          <div class={styles.aboutme_content}>
+            <div class={styles.aboutme_content_left}>
+              <img
+                src="/image/photo of me.png"
+                alt=""
+                width="264"
+                height="298"
+                loading="lazy"
+                decoding="async"
+                style="background: transparent; object-fit: contain;"
+              />
+            </div>
+            <div class={styles.aboutme_content_right}>
+              <h2 class="section_title font-barlow">About me</h2>
+              <h3>私について</h3>
+              <p>
+                Web制作会社や広告制作会社で2年ほどWeb開発業務に従事し、現在は自社プロダクトの開発・改善に携わっています。アプリケーション開発だけでなく、データ分析や基盤周りなど、幅広いエンジニアリング業務に取り組んでいます。
+                <br />
+                <br />
+                Github:
+                <a href="https://github.com/miii329" target="_blank" rel="noopener noreferrer">
+                  https://github.com/miii329
+                </a>
+              </p>
+            </div>
+          </div>
+        </SlideIn>
+      </section>
+    </div>
+
+    <div class="bg-black">
+      <SlideIn>
+        <section class={`inner ${styles.clients} pt-[160px]!`}>
+          <h2 class="section_title leading-none pb-[16px]! font-barlow">SELECTED CLIENTS</h2>
+          <h3>お取引・協業実績</h3>
+          <ClientList />
+        </section>
+      </SlideIn>
+    </div>
+
+    <div class="bg-black">
+      <section class={`inner ${styles.service} pb-[160px]!`}>
+        <SlideIn>
+          <h2 class="section_title font-barlow">Service</h2>
+          <h3>できること</h3>
+
+          <ul class={styles.service_list}>
+            <li>
+              <img src="/image/HPLP.png" alt="HP/LP/アプリ制作" width="300" height="200" loading="lazy" decoding="async" />
+              <p>HP/LP/アプリ制作</p>
+            </li>
+            <li>
+              <img src="/image/Banner.png" alt="バナー制作" width="300" height="200" loading="lazy" decoding="async" />
+              <p>バナー制作</p>
+            </li>
+            <li>
+              <img src="/image/UIUX.png" alt="UIUX改善" width="300" height="200" loading="lazy" decoding="async" />
+              <p>UIUX改善</p>
+            </li>
+            <li>
+              <img src="/image/Maintenance.png" alt="保守運用管理" width="300" height="200" loading="lazy" decoding="async" />
+              <p>保守運用管理</p>
+            </li>
+          </ul>
+        </SlideIn>
+      </section>
+    </div>
+
+    <section class="inner relative overflow-hidden flex items-center justify-center py-[160px]!">
+      <SlideIn>
+        <div class={"relative z-10 bg-white text-black py-[30px]! px-[50px]! rounded-lg " + styles.contactBox}>
+          <a href="/contact" rel="noopener noreferrer">
+            <h2 class="section_title font-barlow">Contact</h2>
+            <h3>お問い合わせ</h3>
+            <p>制作のご依頼やご質問など、お気軽にお問い合わせください。</p>
+            <p class="inline-flex w-full justify-end mt-[32px]! font-barlow">
+              contact me
+              <ArrowRight />
+            </p>
+          </a>
+        </div>
+      </SlideIn>
+    </section>
+  </div>
+</Layout>

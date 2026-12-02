@@ -1,0 +1,31 @@
+// @ts-check
+import { defineConfig, envField } from "astro/config";
+import react from "@astrojs/react";
+import cloudflare from "@astrojs/cloudflare";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  site: "https://visionary-mate.vercel.app",
+  // ページは基本ビルド時に静的生成し、検索・問い合わせだけリクエスト時に処理する
+  output: "static",
+  adapter: cloudflare({
+    // microCMS の取得はビルド時に Node で行い、.env.local の値を使う
+    prerenderEnvironment: "node",
+    // 画像変換（Cloudflare Images）は使わない。microCMS の画像 API で変換する
+    imageService: "passthrough",
+  }),
+  // セッションは使わないので、KV の自動作成を止める
+  session: false,
+  integrations: [react()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  env: {
+    schema: {
+      MICROCMS_SERVICE_DOMAIN: envField.string({ context: "server", access: "secret" }),
+      MICROCMS_API_KEY: envField.string({ context: "server", access: "secret" }),
+      HUBSPOT_PORTAL_ID: envField.string({ context: "server", access: "secret" }),
+      HUBSPOT_FORM_ID: envField.string({ context: "server", access: "secret" }),
+    },
+  },
+});
