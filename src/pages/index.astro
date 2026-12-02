@@ -3,12 +3,16 @@ import Layout from "@/layouts/Layout.astro";
 import styles from "@/styles/pages/home.module.css";
 import NewsList from "@/components/NewsList";
 import ButtonLink from "@/components/ButtonLink";
-import ClientList from "@/components/ClientList";
+import ClientList from "@/components/ClientList.astro";
 import SlideIn from "@/components/SlideIn.astro";
+import LocalImage from "@/components/LocalImage.astro";
 import SplitText from "@/components/SplitText";
 import { ArrowRight } from "lucide-react";
 import { TOP_NEWS_LIMIT } from "@/constants";
 import { getNewsList } from "@/libs/microcms";
+import { noImageSrc } from "@/libs/assets";
+
+const noImage = await noImageSrc(400);
 
 const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
 ---
@@ -39,7 +43,7 @@ const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
         <SlideIn>
           <div class={styles.news_base}>
             <h2 class={`${styles.news_title} font-barlow`}>News</h2>
-            <NewsList news={news.contents} />
+            <NewsList news={news.contents} noImage={noImage} />
             <div class={styles.news_button}>
               <ButtonLink href="/news">View more</ButtonLink>
             </div>
@@ -67,7 +71,7 @@ const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
             </div>
 
             <div class={styles.concept_content_right}>
-              <img src="/image/design.png" alt="" width="240" height="240" loading="lazy" decoding="async" />
+              <LocalImage src="/image/design.png" alt="" width={240} height="240" />
             </div>
           </div>
         </SlideIn>
@@ -79,13 +83,11 @@ const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
         <SlideIn>
           <div class={styles.aboutme_content}>
             <div class={styles.aboutme_content_left}>
-              <img
-                src="/image/photo of me.png"
+              <LocalImage
+                src="/image/photo-of-me.png"
                 alt=""
-                width="264"
+                width={264}
                 height="298"
-                loading="lazy"
-                decoding="async"
                 style="background: transparent; object-fit: contain;"
               />
             </div>
@@ -125,19 +127,19 @@ const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
 
           <ul class={styles.service_list}>
             <li>
-              <img src="/image/HPLP.png" alt="HP/LP/アプリ制作" width="300" height="200" loading="lazy" decoding="async" />
+              <LocalImage src="/image/HPLP.png" alt="HP/LP/アプリ制作" width={300} height="200" />
               <p>HP/LP/アプリ制作</p>
             </li>
             <li>
-              <img src="/image/Banner.png" alt="バナー制作" width="300" height="200" loading="lazy" decoding="async" />
+              <LocalImage src="/image/Banner.png" alt="バナー制作" width={300} height="200" />
               <p>バナー制作</p>
             </li>
             <li>
-              <img src="/image/UIUX.png" alt="UIUX改善" width="300" height="200" loading="lazy" decoding="async" />
+              <LocalImage src="/image/UIUX.png" alt="UIUX改善" width={300} height="200" />
               <p>UIUX改善</p>
             </li>
             <li>
-              <img src="/image/Maintenance.png" alt="保守運用管理" width="300" height="200" loading="lazy" decoding="async" />
+              <LocalImage src="/image/Maintenance.png" alt="保守運用管理" width={300} height="200" />
               <p>保守運用管理</p>
             </li>
           </ul>

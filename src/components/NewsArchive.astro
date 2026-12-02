@@ -7,7 +7,10 @@ import Category from "@/components/Category";
 import Date from "@/components/Date";
 import Pagination from "@/components/Pagination";
 import type { News } from "@/libs/microcms";
-import { cmsImage, NO_IMAGE } from "@/libs/image";
+import { cmsImage } from "@/libs/image";
+import { noImageSrc } from "@/libs/assets";
+
+const noImage = await noImageSrc(600);
 
 type Props = {
   news: News[];
@@ -32,7 +35,7 @@ const { news, totalCount, current } = Astro.props;
               <a href={`/news/${article.id}`}>
                 <div class={styles.news_image}>
                   <img
-                    src={article.thumbnail ? cmsImage(article.thumbnail.url, 600) : NO_IMAGE}
+                    src={article.thumbnail ? cmsImage(article.thumbnail.url, 600) : noImage}
                     alt={article.thumbnail ? article.title : "No Image"}
                     class={styles.news_image}
                     width="300"

@@ -16,5 +16,3 @@ export function cmsImage(url: string, width = 800) {
   u.searchParams.set("w", String(width));
   return u.toString();
 }
-
-export const NO_IMAGE = "/image/noimage.jpg";

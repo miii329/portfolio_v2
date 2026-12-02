@@ -4,7 +4,10 @@ import styles from "@/styles/pages/works.module.css";
 import SlideIn from "@/components/SlideIn.astro";
 import Pagination from "@/components/Pagination";
 import type { Works } from "@/libs/microcms";
-import { cmsImage, NO_IMAGE } from "@/libs/image";
+import { cmsImage } from "@/libs/image";
+import { noImageSrc } from "@/libs/assets";
+
+const noImage = await noImageSrc(600);
 
 type Props = {
   works: Works[];
@@ -30,7 +33,7 @@ const { works, totalCount, current } = Astro.props;
                 <div class={styles["works__item-images"]}>
                   <div class={styles.works_image}>
                     <img
-                      src={work.workImage ? cmsImage(work.workImage.url, 600) : NO_IMAGE}
+                      src={work.workImage ? cmsImage(work.workImage.url, 600) : noImage}
                       alt={work.workImage ? work.title : "No Image"}
                       class={`md:max-w-none h-50 ${styles.works_image}`}
                       width="300"

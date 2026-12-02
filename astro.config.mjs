@@ -11,8 +11,9 @@ export default defineConfig({
   adapter: cloudflare({
     // microCMS の取得はビルド時に Node で行い、.env.local の値を使う
     prerenderEnvironment: "node",
-    // 画像変換（Cloudflare Images）は使わない。microCMS の画像 API で変換する
-    imageService: "passthrough",
+    // ローカル画像はビルド時に sharp で変換する（Cloudflare Images は使わない）。
+    // microCMS の画像は microCMS の画像 API で変換する
+    imageService: "compile",
   }),
   // セッションは使わないので、KV の自動作成を止める
   session: false,

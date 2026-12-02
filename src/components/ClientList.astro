@@ -1,0 +1,41 @@
+---
+import LocalImage from "@/components/LocalImage.astro";
+import styles from "./ClientList.module.css";
+
+type Client = {
+  name: string;
+  src: string;
+  shadow?: boolean;
+  padding?: string;
+};
+
+const clients: Client[] = [
+  { name: "合同会社 TK Source", src: "/image/clients/tk.webp", padding: "4px" },
+  { name: "株式会社spreadwith", src: "/image/clients/spread_with.png" },
+  { name: "春田法律事務所", src: "/image/clients/haruta.svg" },
+  { name: "株式会社DPパートナーズ", src: "/image/clients/dp.png" },
+  { name: "Birthday自由が丘", src: "/image/clients/bir-thday.avif" },
+  { name: "ANIMEK", src: "/image/clients/animek.png", padding: "60px" },
+  { name: "株式会社イノベイティア", src: "/image/clients/innovatia.svg", shadow: true },
+];
+
+const marqueeClients = [...clients, ...clients];
+---
+
+<div class={styles.marquee} aria-label="Client list marquee">
+  <ul class={styles.clients_list}>
+    {
+      marqueeClients.map((client) => (
+        <li class={styles.clients_item} style={`padding: ${client.padding ?? "50px"}`}>
+          <LocalImage
+            src={client.src}
+            alt={client.name}
+            width={300}
+            height={200}
+            class={`${styles.clients_image} ${client.shadow ? styles.shadowed : ""}`}
+          />
+        </li>
+      ))
+    }
+  </ul>
+</div>

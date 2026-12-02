@@ -6,7 +6,10 @@ import ButtonLink from "@/components/ButtonLink";
 import Category from "@/components/Category";
 import Date from "@/components/Date";
 import { getAllNews, type News } from "@/libs/microcms";
-import { cmsImage, NO_IMAGE } from "@/libs/image";
+import { cmsImage } from "@/libs/image";
+import { noImageSrc } from "@/libs/assets";
+
+const noImage = await noImageSrc(1536);
 
 export const getStaticPaths = (async () => {
   const news = await getAllNews();
@@ -35,7 +38,7 @@ const fill = "position: absolute; inset: 0; width: 100%; height: 100%; object-fi
       <div class={styles.news_base}>
         <div class={styles.news_image}>
           <img
-            src={article.thumbnail ? cmsImage(article.thumbnail.url, 1536) : NO_IMAGE}
+            src={article.thumbnail ? cmsImage(article.thumbnail.url, 1536) : noImage}
             alt={article.thumbnail ? article.title : "No Image"}
             style={fill}
           />

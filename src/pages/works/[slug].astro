@@ -4,7 +4,10 @@ import Layout from "@/layouts/Layout.astro";
 import styles from "@/styles/pages/works-detail.module.css";
 import ButtonLink from "@/components/ButtonLink";
 import { getAllWorks, type Works } from "@/libs/microcms";
-import { cmsImage, NO_IMAGE } from "@/libs/image";
+import { cmsImage } from "@/libs/image";
+import { noImageSrc } from "@/libs/assets";
+
+const noImage = await noImageSrc(1536);
 
 export const getStaticPaths = (async () => {
   const works = await getAllWorks();
@@ -35,7 +38,7 @@ const fill = "position: absolute; inset: 0; width: 100%; height: 100%; object-fi
         <h4 class={styles["works__item-subtitle"]}>{work.subtitle}</h4>
         <div class={styles.works_image}>
           <img
-            src={work.workImage ? cmsImage(work.workImage.url, 1536) : NO_IMAGE}
+            src={work.workImage ? cmsImage(work.workImage.url, 1536) : noImage}
             alt={work.workImage ? work.title : "No Image"}
             style={fill}
           />

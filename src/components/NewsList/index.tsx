@@ -3,13 +3,15 @@ import Category from "../Category";
 import SlideIn from "../SlideIn";
 import Date from "../Date";
 import type { News } from "@/libs/microcms";
-import { cmsImage, fillContain, NO_IMAGE } from "@/libs/image";
+import { cmsImage, fillContain } from "@/libs/image";
 
 type Props = {
   news: News[];
+  /** サムネイルがないときの画像の URL */
+  noImage: string;
 };
 
-export default function NewsList({ news }: Props) {
+export default function NewsList({ news, noImage }: Props) {
   return (
     <SlideIn delay={0.2}>
       <ul className={styles.news_list}>
@@ -18,7 +20,7 @@ export default function NewsList({ news }: Props) {
             <a href={`/news/${article.id}`} className={styles.news_link}>
               <div className={styles.news_image}>
                 <img
-                  src={article.thumbnail ? cmsImage(article.thumbnail.url, 400) : NO_IMAGE}
+                  src={article.thumbnail ? cmsImage(article.thumbnail.url, 400) : noImage}
                   alt={article.thumbnail ? article.title : "No Image"}
                   loading="lazy"
                   decoding="async"
