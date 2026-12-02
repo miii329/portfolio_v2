@@ -10,14 +10,6 @@ declare global {
 }
 
 async function submitContact(_prev: FormState, formData: FormData): Promise<FormState> {
-  // HubSpot のトラッキング Cookie（hubspotutk）を送信時に読み取る
-  const hutk =
-    document.cookie
-      .split("; ")
-      .find((row) => row.startsWith("hubspotutk="))
-      ?.split("=")[1] ?? "";
-  formData.set("hutk", hutk);
-
   try {
     const res = await fetch("/api/contact", { method: "POST", body: formData });
     return (await res.json()) as FormState;

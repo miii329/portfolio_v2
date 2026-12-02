@@ -3,20 +3,9 @@ import Layout from "@/layouts/Layout.astro";
 import styles from "@/styles/pages/contact.module.css";
 import SlideIn from "@/components/SlideIn.astro";
 import ContactForm from "@/components/ContactForm";
-import { HUBSPOT_PORTAL_ID } from "astro:env/server";
 ---
 
 <Layout>
-  <!-- HubSpot トラッキング（hubspotutk を取得するため Contact ページ限定） -->
-  <script
-    slot="head"
-    is:inline
-    async
-    defer
-    id="hs-script-loader"
-    src={`https://js.hs-scripts.com/${HUBSPOT_PORTAL_ID}.js`}
-  ></script>
-
   <section class={styles.contact}>
     <div class={`inner ${styles.contact_content}`}>
       <SlideIn>
