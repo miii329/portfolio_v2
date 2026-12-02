@@ -1,5 +1,97 @@
-.footer_text {
-  text-align: center;
-  margin-top: 100px;
-  margin-bottom: 40px;
+/* 後ろの動画がうっすら見えるよう、黒を半分ほど透かしてぼかす（すりガラス風） */
+.footer {
+  /* ページの中身（白いカードなど）とフッターの間を空ける */
+  margin-top: 120px;
+  background-color: rgb(10 10 10 / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 左にロゴと説明、右にリンクの列、いちばん下の行に © を置く */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "brand columns"
+    "copyright copyright";
+  column-gap: 60px;
+  row-gap: 80px;
+}
+
+.brand {
+  grid-area: brand;
+}
+
+.logo {
+  font-size: 44px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.tagline {
+  margin-top: 24px;
+  color: var(--color-gray);
+  line-height: 1.7;
+}
+
+.columns {
+  grid-area: columns;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: 80px;
+}
+
+.column_title {
+  margin-bottom: 20px;
+  color: var(--color-gray2);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.links li + li {
+  margin-top: 18px;
+}
+
+.links a {
+  transition: opacity 0.3s;
+}
+
+.links a:hover {
+  opacity: 0.6;
+}
+
+.copyright {
+  grid-area: copyright;
+  padding-top: 30px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  color: var(--color-gray);
+  font-size: 13px;
+}
+
+/* SP */
+@media (max-width: 767px) {
+  .footer {
+    margin-top: 80px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "columns"
+      "copyright";
+    row-gap: 50px;
+  }
+
+  .logo {
+    font-size: 36px;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    column-gap: 50px;
+    row-gap: 40px;
+  }
 }
