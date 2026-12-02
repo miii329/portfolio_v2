@@ -117,6 +117,26 @@
   line-height: 1.5;
 }
 
+/* キーワードに蛍光ペン風の下線を引く。画面に入ったら左から右へ線が伸びる */
+.concept_mark {
+  padding: 0 2px;
+  background-image: linear-gradient(transparent 58%, rgb(216 214 208 / 0.45) 58%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.9s ease-out 0.6s;
+}
+
+:global([data-visible]) .concept_mark {
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept_mark {
+    background-size: 100% 100%;
+    transition: none;
+  }
+}
+
 .concept_list {
   margin-top: 50px;
 }
