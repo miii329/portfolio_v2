@@ -94,74 +94,160 @@
   font-size: 25px;
 }
 
-/* news */
-.news_base {
-  background-color: #fff;
-  border-radius: 10px;
-  padding: 80px;
-  color: black;
-}
-
-.news_title {
-  font-size: 60px;
-  margin-bottom: 30px;
-}
-
-.news_button {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 25px;
-}
-
 /* concept */
 .concept {
   padding-top: 150px;
 }
 
-.concept_content {
+.concept_layout {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 40px;
+}
+
+.concept_heading {
+  align-self: start;
+  position: sticky;
+  top: 120px;
+}
+
+.concept_lead {
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.concept_list {
+  margin-top: 50px;
+}
+
+.concept_item {
   display: flex;
-  gap: 8%;
-  p {
-    margin-top: 25px;
-  }
+  gap: 30px;
+  padding: 35px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
 }
 
-.concept_content_right {
-  width: 40%;
+.concept_number {
+  flex-shrink: 0;
+  width: 60px;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--color-gray2);
 }
 
-/* aboutme */
-.aboutme {
+.concept_title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.concept_text {
+  margin-top: 12px;
+  color: var(--color-gray);
+  line-height: 1.9;
+}
+
+/* products */
+.products {
+  position: relative;
+  z-index: 1;
   padding-top: 150px;
 }
 
-.aboutme_content {
+/* 流れる文字はカードの後ろ、カードの下端あたりに通す */
+.products_marquee {
+  position: absolute;
+  right: 0;
+  bottom: -80px;
+  left: 0;
+}
+
+.products_layout {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 40px;
+}
+
+.products_heading {
+  align-self: start;
+  position: sticky;
+  top: 120px;
+}
+
+.products_lead {
+  margin-top: 20px;
+  color: var(--color-gray);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.products_list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.products_card {
   display: flex;
-  gap: 8%;
-  p {
-    margin-top: 25px;
-  }
+  flex-direction: column;
+  height: 100%;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 16px;
+  /* 後ろを流れる文字がカードの中に透けないように塗る */
+  background-color: var(--color-black);
+  transition: border-color 0.3s;
 }
 
-.aboutme_content_left {
-  width: 40%;
+.products_card:hover {
+  border-color: rgb(255 255 255 / 0.7);
 }
 
-/* service */
-.service {
-  padding-top: 150px;
+.products_image {
+  overflow: hidden;
+  border-radius: 10px;
 }
 
-.service_list {
-  flex-wrap: wrap;
+.products_image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 40 / 21;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.products_card:hover .products_image img {
+  transform: scale(1.04);
+}
+
+.products_body {
   display: flex;
-  justify-content: space-between;
-  margin-top: 60px;
-  row-gap: 80px;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 6px 6px;
 }
 
-.service_list li p {
-  margin-top: 30px;
+.products_name {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.products_text {
+  margin-top: 10px;
+  color: var(--color-gray);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.products_more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 17px;
 }
 
 /* SP */
@@ -180,37 +266,47 @@
     width: 100%;
   }
 
-  /* news */
-  .news_base {
-    padding: 60px 35px;
-  }
-
   /* concept */
-  .concept_content {
-    flex-direction: column;
-    gap: 50px;
+  .concept_layout {
+    grid-template-columns: 1fr;
   }
 
-  .concept_content_right {
-    display: flex;
-    justify-content: center;
-    width: 100%;
+  .concept_heading {
+    position: static;
   }
 
-  /* aboutme */
-  .aboutme_content {
-    flex-direction: column-reverse;
-    gap: 50px;
+  .concept_lead {
+    font-size: 24px;
   }
 
-  .aboutme_content_left {
-    display: flex;
-    justify-content: center;
-    width: 100%;
+  .concept_list {
+    margin-top: 30px;
   }
 
-  /* service */
-  .service_list {
-    justify-content: center;
+  .concept_item {
+    gap: 18px;
+    padding: 25px 0;
+  }
+
+  .concept_number {
+    width: 40px;
+    font-size: 32px;
+  }
+
+  /* products */
+  .products_marquee {
+    bottom: -45px;
+  }
+
+  .products_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .products_heading {
+    position: static;
+  }
+
+  .products_list {
+    grid-template-columns: 1fr;
   }
 }

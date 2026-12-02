@@ -1,0 +1,29 @@
+---
+// 大きな英字を横にゆっくり流し続ける帯（飾りなので読み上げない）
+import styles from "./index.module.css";
+
+type Props = {
+  words: string[];
+  /** 置き場所を調整するためのクラス */
+  class?: string;
+  /** 1周にかける秒数。大きいほどゆっくり */
+  duration?: number;
+};
+
+const { words, duration = 40, class: className = "" } = Astro.props;
+// 途切れずにつながるよう同じ並びを4回続けて置き、半分（2回分）ずらしたところでループさせる
+const loop = [...words, ...words, ...words, ...words];
+---
+
+<div class={`${styles.marquee} ${className}`} aria-hidden="true">
+  <div class={styles.track} style={`animation-duration: ${duration}s`}>
+    {
+      loop.map((word) => (
+        <span class={`${styles.word} font-barlow`}>
+          {word}
+          <span class={styles.mark}>×</span>
+        </span>
+      ))
+    }
+  </div>
+</div>
