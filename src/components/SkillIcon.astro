@@ -1,0 +1,11 @@
+---
+import LocalImage from "@/components/LocalImage.astro";
+import styles from "./SkillIcon.module.css";
+
+type Props = { src: string; alt: string; width?: number };
+const { src, alt, width = 50 } = Astro.props;
+---
+
+<span class={styles.icon}>
+  <LocalImage src={src} alt={alt} width={width} style="height: auto" />
+</span>

@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import NewsArchive from "@/components/NewsArchive.astro";
+import { NEWS_LIST_LIMIT } from "@/constants";
+import { getNewsList } from "@/libs/microcms";
+
+export const getStaticPaths = (async () => {
+  const { totalCount } = await getNewsList({ limit: 0 });
+  const pages = Math.max(1, Math.ceil(totalCount / NEWS_LIST_LIMIT));
+  return Array.from({ length: pages }, (_, i) => ({ params: { current: String(i + 1) } }));
+}) satisfies GetStaticPaths;
+
+const current = Number(Astro.params.current);
+const newsList = await getNewsList({
+  limit: NEWS_LIST_LIMIT,
+  offset: (current - 1) * NEWS_LIST_LIMIT,
+});
+---
+
+<Layout>
+  <NewsArchive news={newsList.contents} totalCount={newsList.totalCount} current={current} />
+</Layout>

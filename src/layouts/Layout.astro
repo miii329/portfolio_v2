@@ -1,0 +1,120 @@
+---
+import "@fontsource/barlow-condensed/400.css";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
+import "@/styles/globals.css";
+// ロゴ・見出しで使う太さのフォントを先読みし、ページ移動のたびに文字が一瞬別フォントになるのを防ぐ
+import barlow400 from "@fontsource/barlow-condensed/files/barlow-condensed-latin-400-normal.woff2?url";
+import barlow700 from "@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url";
+import Header from "@/components/Header/Header.astro";
+import Footer from "@/components/Footer";
+
+type OgImage = { url: string; width: number; height: number; alt: string };
+
+type Props = {
+  /** ページ名。指定すると「ページ名 | Visionary Mate」になる */
+  title?: string;
+  description?: string;
+  ogImage?: OgImage;
+  ogType?: "website" | "article";
+};
+
+const SITE_NAME = "Visionary Mate";
+const DEFAULT_DESCRIPTION =
+  "デザイナー兼エンジニアとして、WEBサイト開発やアプリ開発を行っています。実務や個人開発を通して得た学びや気づきを整理し、記録・発信しています。";
+const DEFAULT_TWITTER_DESCRIPTION =
+  "デザイナー兼エンジニアとして、WEBサイト開発やアプリ開発を行っています。";
+
+const { title, description, ogImage, ogType = "website" } = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const ogTitle = title ?? SITE_NAME;
+const metaDescription = description ?? DEFAULT_DESCRIPTION;
+const twitterDescription = description ?? DEFAULT_TWITTER_DESCRIPTION;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const image: OgImage = ogImage ?? {
+  url: new URL("/image/ogp.png", Astro.site).toString(),
+  width: 1200,
+  height: 630,
+  alt: "Visionary Mate OGP",
+};
+const GA_ID = "G-5015YP6RV0";
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={barlow700} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="google-site-verification" content="_bgzq202Ra_igJHx2CRSsaqD2IAhTnk3W_C2ynGB4cM" />
+
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:type" content={ogType} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    <meta name="twitter:image" content={image.url} />
+
+    <slot name="head" />
+
+    <!-- Google Analytics -->
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+    <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", GA_ID);
+    </script>
+  </head>
+  <body>
+    <div class="fixed inset-0 w-full h-full -z-10 pointer-events-none">
+      <video
+        class="w-full h-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: -10;"
+      >
+        <source src="/video/contact_movie.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <Header />
+    <slot />
+    <Footer />
+
+    <script>
+      // SlideIn：画面に入った要素に data-visible を付けて表示する
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute("data-visible", "");
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll("[data-slide-in]").forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

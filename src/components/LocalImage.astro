@@ -1,0 +1,28 @@
+---
+/**
+ * ローカル画像をビルド時に WebP に変換し、表示幅の1倍・2倍の srcset を付けて出力する。
+ * width / height などの属性は渡したまま出すので、見た目は <img> と同じ。
+ * src/assets にない画像（SVG など）は public のファイルをそのまま使う。
+ */
+import type { HTMLAttributes } from "astro/types";
+import { getImage } from "astro:assets";
+import { localImage } from "@/libs/assets";
+
+type Props = Omit<HTMLAttributes<"img">, "src" | "width"> & {
+  src: string;
+  width: number;
+};
+
+const { src, width, loading = "lazy", decoding = "async", ...attrs } = Astro.props;
+const asset = localImage(src);
+const image = asset ? await getImage({ src: asset, width, densities: [1, 2], format: "webp" }) : undefined;
+---
+
+<img
+  src={image?.src ?? src}
+  srcset={image?.srcSet.attribute || undefined}
+  width={width}
+  loading={loading}
+  decoding={decoding}
+  {...attrs}
+/>

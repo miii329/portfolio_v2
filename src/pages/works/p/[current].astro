@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import WorksArchive from "@/components/WorksArchive.astro";
+import { WORKS_LIST_LIMIT } from "@/constants";
+import { getWorksList } from "@/libs/microcms";
+
+export const getStaticPaths = (async () => {
+  const { totalCount } = await getWorksList({ limit: 0 });
+  const pages = Math.max(1, Math.ceil(totalCount / WORKS_LIST_LIMIT));
+  return Array.from({ length: pages }, (_, i) => ({ params: { current: String(i + 1) } }));
+}) satisfies GetStaticPaths;
+
+const current = Number(Astro.params.current);
+const workList = await getWorksList({
+  limit: WORKS_LIST_LIMIT,
+  offset: (current - 1) * WORKS_LIST_LIMIT,
+});
+---
+
+<Layout>
+  <WorksArchive works={workList.contents} totalCount={workList.totalCount} current={current} />
+</Layout>

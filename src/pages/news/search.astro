@@ -1,0 +1,30 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import styles from "@/styles/pages/news.module.css";
+import styles2 from "@/styles/pages/news-search.module.css";
+import NewsList from "@/components/NewsList";
+import SearchField from "@/components/SearchField";
+import { NEWS_LIST_LIMIT } from "@/constants";
+import { getNewsList } from "@/libs/microcms";
+import { noImageSrc } from "@/libs/assets";
+
+const noImage = await noImageSrc(400);
+
+// 検索はキーワードごとに結果が変わるので、リクエスト時に Cloudflare Workers 上で処理する
+export const prerender = false;
+
+const q = Astro.url.searchParams.get("q") ?? undefined;
+const { contents: news } = await getNewsList({ limit: NEWS_LIST_LIMIT, q });
+---
+
+<Layout>
+  <section class={styles.news}>
+    <div class={`inner ${styles.news_content}`}>
+      <h2 class={`${styles.news_title} font-barlow`}>News</h2>
+      <SearchField client:load defaultQuery={q} />
+      <div class={styles2.news_base}>
+        {news.length === 0 ? <p>検索結果がありません</p> : <NewsList news={news} noImage={noImage} />}
+      </div>
+    </div>
+  </section>
+</Layout>

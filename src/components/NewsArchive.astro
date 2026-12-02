@@ -1,0 +1,72 @@
+---
+// ニュース一覧（/news と /news/p/[current] で共通）
+import styles from "@/styles/pages/news.module.css";
+import SlideIn from "@/components/SlideIn.astro";
+import SearchField from "@/components/SearchField";
+import Category from "@/components/Category";
+import Date from "@/components/Date";
+import Pagination from "@/components/Pagination";
+import type { News } from "@/libs/microcms";
+import { cmsImage } from "@/libs/image";
+import { noImageSrc } from "@/libs/assets";
+
+const noImage = await noImageSrc(600);
+
+type Props = {
+  news: News[];
+  totalCount: number;
+  current?: number;
+};
+
+const { news, totalCount, current } = Astro.props;
+---
+
+<section class={styles.news}>
+  <div class={`inner ${styles.news_content}`}>
+    <SlideIn>
+      <h2 class={`${styles.news_title} font-barlow`}>News</h2>
+      <SearchField client:load />
+    </SlideIn>
+    <SlideIn delay={0.8}>
+      <ul class={styles.news_list}>
+        {
+          news.map((article, index) => (
+            <SlideIn as="li" class={styles.news_item} delay={1.2 + index * 0.1}>
+              <a href={`/news/${article.id}`}>
+                <div class={styles.news_image}>
+                  <img
+                    src={article.thumbnail ? cmsImage(article.thumbnail.url, 600) : noImage}
+                    alt={article.thumbnail ? article.title : "No Image"}
+                    class={styles.news_image}
+                    width="300"
+                    height="200"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-fit: contain;"
+                  />
+                </div>
+
+                <dl class={styles.news_wrapper}>
+                  <dt>
+                    <h3>{article.title}</h3>
+                  </dt>
+                  <dd>
+                    <span class={`flex-wrap items-start md:items-center! gap-x-3.75 gap-y-0 ${styles.news_category}`}>
+                      <Category categories={article.categories} />
+                    </span>
+                  </dd>
+                  <dd>
+                    <span>
+                      <Date date={article.publishedAt} />
+                    </span>
+                  </dd>
+                </dl>
+              </a>
+            </SlideIn>
+          ))
+        }
+        <Pagination totalCount={totalCount} current={current} type="news" />
+      </ul>
+    </SlideIn>
+  </div>
+</section>
