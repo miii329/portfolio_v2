@@ -68,3 +68,7 @@ curl -X POST https://accounts.zoho.jp/oauth/v2/token \
   -d client_secret=クライアントシークレット \
   -d code=発行したコード
 ```
+
+## 更新履歴
+
+- 2026-12-03：Next.js（Vercel）から Astro（Cloudflare Workers）に移行。あわせて画像の最適化、pnpm への移行、問い合わせの送信先を HubSpot から Zoho CRM に変更（[#64](https://github.com/miii329/portfolio_v2/pull/64)）
