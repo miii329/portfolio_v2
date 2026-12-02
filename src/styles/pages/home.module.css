@@ -111,6 +111,15 @@
   top: 120px;
 }
 
+/* 見出しの下に、いっしょに画面をつくるイラストを置く */
+.concept_image {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  margin-top: 32px;
+}
+
 .concept_lead {
   font-size: 36px;
   font-weight: bold;
@@ -285,8 +294,21 @@
     grid-template-columns: 1fr;
   }
 
+  /* スマホでは見出し・サブタイトルを左、イラストを右に並べる */
   .concept_heading {
     position: static;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 16px;
+  }
+
+  .concept_image {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 130px;
+    max-width: none;
+    margin: 0;
   }
 
   .concept_lead {
