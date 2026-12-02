@@ -38,10 +38,6 @@
     display: flex;
     align-items: center;
   }
-
-  .works_item:nth-child(even) > a {
-    flex-direction: row-reverse;
-  }
 }
 
 .works__item-detail {
