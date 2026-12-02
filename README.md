@@ -13,7 +13,7 @@ Astro + React + microCMS で作ったポートフォリオサイトです。Clou
 
 ## 開発
 
-Node.js 22.23.4 以上が必要です（`.node-version` / `.tool-versions`）。
+Node.js 22 系が必要です（`.node-version`）。
 
 ```bash
 pnpm install
