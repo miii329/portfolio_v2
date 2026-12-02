@@ -32,8 +32,9 @@ export default function page() {
                   Skill
                 </h3>
                 <p>以下、私のスキルセットです。</p>
-                <p>サイト制作は、Nuxt + microCMSの構成を推してます。</p>
-                <p className="mb-[30px]!">もっぱらJAMstack構成推しです。</p>
+                <p className="mb-[30px]!">
+                  サイト制作は、JAMstack構成を推しています。
+                </p>
               </SlideIn>
               <SlideIn as="dl" className={styles.skill_section} delay={1.3}>
                 <dt className={barlowCondensed.className}>Design</dt>
@@ -48,6 +49,8 @@ export default function page() {
                     alt="Illustrator"
                   />
                   <SkillIcon src="/image/skill/photoshop.png" alt="Photoshop" />
+                  <SkillIcon src="/image/skill/canva.png" alt="Canva" />
+                  <SkillIcon src="/image/skill/storybook.svg" alt="Storybook" />
                 </dd>
               </SlideIn>
               <SlideIn as="dl" className={styles.skill_section} delay={1.4}>
@@ -108,6 +111,10 @@ export default function page() {
                     src="/image/skill/githubcopilot.svg"
                     alt="GitHub Copilot"
                     width={40}
+                  />
+                  <SkillIcon
+                    src="/image/skill/claudecode.svg"
+                    alt="Claude Code"
                   />
                 </dd>
               </SlideIn>
