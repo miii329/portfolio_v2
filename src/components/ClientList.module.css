@@ -27,14 +27,17 @@
   animation-play-state: paused;
 }
 
+/* ロゴは帯より少し明るいグレーのカードに載せる（影は付けない） */
 .item {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 240px;
-  height: 90px;
-  padding: 0 30px;
+  width: 260px;
+  height: 120px;
+  padding: 0 36px;
+  border-radius: 10px;
+  background-color: #f0f0f0;
 }
 
 .logo {
@@ -66,9 +69,9 @@
   }
 
   .item {
-    width: 160px;
-    height: 64px;
-    padding: 0 20px;
+    width: 170px;
+    height: 84px;
+    padding: 0 22px;
   }
 
   .logo {

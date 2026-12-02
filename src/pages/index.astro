@@ -105,7 +105,7 @@ const products = [
       </section>
     </div>
 
-    <div class="bg-black relative">
+    <div class="bg-black pb-[160px]! max-md:pb-[100px]!">
       <section class={`inner ${styles.products}`}>
         <SlideIn>
           <div class={styles.products_layout}>
@@ -146,12 +146,17 @@ const products = [
           </div>
         </SlideIn>
       </section>
-      <MarqueeText words={["DESIGN", "ENGINEERING", "PRODUCT"]} class={styles.products_marquee} />
     </div>
 
-    <div class="bg-black">
+    <div class={styles.clients_band}>
+      {/* 帯と同じ色の大きな英字を、帯の上端に乗せて流す */}
+      <MarqueeText
+        words={["DESIGN", "ENGINEERING", "PRODUCT"]}
+        class={styles.clients_marquee}
+        color="var(--clients-band)"
+      />
       <SlideIn>
-        <section class={`inner ${styles.clients} pt-[160px]!`}>
+        <section class={`inner ${styles.clients} py-[160px]! max-md:py-[100px]!`}>
           <h2 class="section_title leading-none pb-[16px]! font-barlow">SELECTED CLIENTS</h2>
           <h3>お取引・協業実績</h3>
           <ClientList />
@@ -160,12 +165,12 @@ const products = [
     </div>
 
     <div class="bg-black">
-      <section class="inner py-[160px]!">
+      <section class="inner py-[160px]! max-md:py-[100px]!">
         <NewsFeature news={news.contents} noImage={noImage} />
       </section>
     </div>
 
-    <section class="inner relative overflow-hidden flex items-center justify-center py-[160px]!">
+    <section class="inner relative overflow-hidden flex items-center justify-center py-[160px]! max-md:py-[100px]!">
       <SlideIn>
         <div class={"relative z-10 bg-white text-black py-[30px]! px-[50px]! rounded-lg " + styles.contactBox}>
           <a href="/contact" rel="noopener noreferrer">

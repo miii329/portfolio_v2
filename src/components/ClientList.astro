@@ -9,16 +9,17 @@ type Client = {
   width?: number;
 };
 
-// 黒背景用に、背景を消して黒・濃いグレーの文字を白にしたロゴ（on-dark）を使う
+// 明るい背景の帯に置くので、ロゴは元の色のまま使う
+// （TK Source は白い背景を消したもの、イノベイティアは白いロゴを濃い色にしたものを on-light に用意）
 const clients: Client[] = [
-  { name: "合同会社 TK Source", src: "/image/clients/on-dark/tk.png", width: 70 },
-  { name: "株式会社spreadwith", src: "/image/clients/on-dark/spread_with.png" },
-  { name: "春田法律事務所", src: "/image/clients/on-dark/haruta.svg" },
-  { name: "株式会社DPパートナーズ", src: "/image/clients/on-dark/dp.png" },
-  { name: "Birthday自由が丘", src: "/image/clients/on-dark/bir-thday.png", width: 150 },
-  { name: "ANIMEK", src: "/image/clients/on-dark/animek.png", width: 90 },
-  { name: "株式会社イノベイティア", src: "/image/clients/on-dark/innovatia.svg" },
-  { name: "合同会社ontheway", src: "/image/clients/on-dark/ontheway.png" },
+  { name: "合同会社 TK Source", src: "/image/clients/on-light/tk.png", width: 70 },
+  { name: "株式会社spreadwith", src: "/image/clients/spread_with.png" },
+  { name: "春田法律事務所", src: "/image/clients/haruta.svg" },
+  { name: "株式会社DPパートナーズ", src: "/image/clients/dp.png" },
+  { name: "Birthday自由が丘", src: "/image/clients/bir-thday.avif", width: 150 },
+  { name: "ANIMEK", src: "/image/clients/animek.png", width: 90 },
+  { name: "株式会社イノベイティア", src: "/image/clients/on-light/innovatia.svg" },
+  { name: "合同会社ontheway", src: "/image/clients/ontheway.webp" },
 ];
 
 // 2段目は並びを逆にして、上下で同じロゴが並ばないようにする

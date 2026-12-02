@@ -96,7 +96,7 @@
 
 /* concept */
 .concept {
-  padding-top: 150px;
+  padding-top: 160px;
 }
 
 .concept_layout {
@@ -151,15 +151,7 @@
 .products {
   position: relative;
   z-index: 1;
-  padding-top: 150px;
-}
-
-/* 流れる文字はカードの後ろ、カードの下端あたりに通す */
-.products_marquee {
-  position: absolute;
-  right: 0;
-  bottom: -80px;
-  left: 0;
+  padding-top: 160px;
 }
 
 .products_layout {
@@ -194,8 +186,6 @@
   padding: 14px;
   border: 1px solid rgb(255 255 255 / 0.25);
   border-radius: 16px;
-  /* 後ろを流れる文字がカードの中に透けないように塗る */
-  background-color: var(--color-black);
   transition: border-color 0.3s;
 }
 
@@ -250,6 +240,24 @@
   font-size: 17px;
 }
 
+/* clients */
+/* 取引実績だけ明るいグレージュの帯にする。上端には帯と同じ色の英字を流す */
+.clients_band {
+  --clients-band: #d8d6d0;
+  position: relative;
+  background-color: var(--clients-band);
+  color: var(--color-black);
+}
+
+/* 英字の下端を帯の上端にぴったり合わせ、帯とつながって見えるようにする */
+.clients_marquee {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 0.12em);
+  left: 0;
+  font-size: 160px;
+}
+
 /* SP */
 @media (max-width: 767px) {
   /* fv */
@@ -264,6 +272,12 @@
 
   .fv .bgVideo {
     width: 100%;
+  }
+
+  /* セクションの上の余白はスマホでは 100px にそろえる */
+  .concept,
+  .products {
+    padding-top: 100px;
   }
 
   /* concept */
@@ -293,11 +307,12 @@
     font-size: 32px;
   }
 
-  /* products */
-  .products_marquee {
-    bottom: -45px;
+  /* clients */
+  .clients_marquee {
+    font-size: 90px;
   }
 
+  /* products */
   .products_layout {
     grid-template-columns: 1fr;
   }
