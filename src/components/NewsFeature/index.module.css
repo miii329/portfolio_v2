@@ -51,13 +51,6 @@
   color: var(--color-gray);
 }
 
-.category {
-  padding: 2px 10px;
-  border: 1px solid rgb(255 255 255 / 0.4);
-  border-radius: 999px;
-  font-size: 12px;
-}
-
 .article_title {
   margin-top: 16px;
   font-size: 22px;
