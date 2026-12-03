@@ -6,6 +6,11 @@
   "outputDirectory": ".vercel-redirect",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://visionary-mate.vmworks.workers.dev/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "destination": "https://visionary-mate.vmworks.workers.dev/:path*",
       "permanent": true
