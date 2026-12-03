@@ -48,6 +48,10 @@ pnpm wrangler secret put ZOHO_CLIENT_SECRET
 pnpm wrangler secret put ZOHO_REFRESH_TOKEN
 ```
 
+## 旧サイト（Vercel）からの転送
+
+以前公開していた `https://visionary-mate.vercel.app` は、`vercel.json` の設定で今のサイトへ同じパスのまま恒久的に転送（308）しています。Vercel ではビルドをせず、転送だけを行います。
+
 ## microCMS の更新を反映するには
 
 記事ページは静的生成なので、microCMS で記事を公開・更新したら再ビルドが必要です。

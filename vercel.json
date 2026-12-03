@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo \"Vercel では依存パッケージを入れない（転送専用）\"",
+  "buildCommand": "mkdir -p .vercel-redirect && echo 'Moved to https://visionary-mate.vmworks.workers.dev' > .vercel-redirect/index.html",
+  "outputDirectory": ".vercel-redirect",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://visionary-mate.vmworks.workers.dev/:path*",
+      "permanent": true
+    }
+  ]
+}

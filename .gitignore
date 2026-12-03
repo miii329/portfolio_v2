@@ -42,3 +42,6 @@ yarn-error.log*
 
 # 旧 Next.js のビルドキャッシュ
 /.next/
+
+# Vercel の転送専用ビルドで作られるフォルダ
+.vercel-redirect
