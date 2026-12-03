@@ -5,7 +5,7 @@ import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://visionary-mate.vercel.app",
+  site: "https://visionary-mate.vmworks.workers.dev",
   // ページは基本ビルド時に静的生成し、検索・問い合わせだけリクエスト時に処理する
   output: "static",
   adapter: cloudflare({
