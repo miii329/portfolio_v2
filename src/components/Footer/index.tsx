@@ -10,6 +10,7 @@ const columns = [
       { label: "できること", href: "/service" },
       { label: "運営者情報", href: "/aboutme" },
       { label: "お問い合わせ", href: "/contact" },
+      { label: "プライバシーポリシー", href: "/privacy" },
     ],
   },
   {

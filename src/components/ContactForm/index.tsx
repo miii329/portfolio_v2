@@ -102,6 +102,12 @@ export default function ContactForm() {
       </SlideIn>
 
       <SlideIn className={styles.action} delay={1.7}>
+        <p className={styles.privacy_note}>
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">
+            プライバシーポリシー
+          </a>
+          をご確認のうえ、送信してください。
+        </p>
         {state.status === "error" && (
           <p className={styles.error}>{state.message}</p>
         )}
