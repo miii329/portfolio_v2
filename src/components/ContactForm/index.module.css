@@ -52,3 +52,15 @@
   background: var(--color-gray);
   text-align: center;
 }
+
+/* 送信ボタンの上の「プライバシーポリシーをご確認のうえ…」 */
+.privacy_note {
+  color: var(--color-black);
+  font-size: 14px;
+  text-align: center;
+}
+
+.privacy_note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

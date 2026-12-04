@@ -1,0 +1,120 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import styles from "@/styles/pages/privacy.module.css";
+import SlideIn from "@/components/SlideIn.astro";
+
+// 内容を変えたら、この日付も更新する
+const updatedAt = "2026年12月5日";
+---
+
+<Layout
+  title="プライバシーポリシー"
+  description="Visionary Mate のプライバシーポリシーです。お問い合わせで取得する情報や、アクセス解析ツールの利用について記載しています。"
+>
+  <section class={styles.privacy}>
+    <div class="inner">
+      <SlideIn>
+        <h2 class={`${styles.privacy_title} font-barlow`}>Privacy Policy</h2>
+      </SlideIn>
+      <SlideIn delay={0.8}>
+        <div class={styles.card}>
+          <p class={styles.lead}>
+            Visionary Mate（以下「当サイト」）は、当サイトをご利用の皆さまの個人情報を大切に扱います。当サイトで取得する情報とその扱いについて、以下のとおり定めます。
+          </p>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>1. 取得する情報</h3>
+            <p>当サイトでは、次の情報を取得することがあります。</p>
+            <ul class={styles.list}>
+              <li>
+                お問い合わせフォームに入力された情報（お名前、会社名、メールアドレス、お問い合わせ内容）
+              </li>
+              <li>
+                アクセス解析ツールによって自動で取得される情報（閲覧したページ、ページ内でのクリックやスクロールの操作、ご利用の端末・ブラウザの種類、IP
+                アドレス、Cookie などの識別子）
+              </li>
+            </ul>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>2. 利用目的</h3>
+            <ul class={styles.list}>
+              <li>お問い合わせへの回答や、ご依頼に関するご連絡のため</li>
+              <li>当サイトの利用状況を把握し、内容や使いやすさを改善するため</li>
+            </ul>
+            <p>これらの目的の範囲を超えて利用することはありません。</p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>3. 利用している外部サービス</h3>
+            <p>当サイトでは、次の外部サービスを利用しています。各サービスでの情報の扱いは、それぞれのプライバシーポリシーをご確認ください。</p>
+            <dl class={styles.services}>
+              <dt>Zoho CRM（Zoho Corporation）</dt>
+              <dd>
+                お問い合わせ内容の保存・管理に利用しています。
+                <a href="https://www.zoho.com/ja/privacy.html" target="_blank" rel="noopener noreferrer">
+                  Zoho のプライバシーポリシー
+                </a>
+              </dd>
+              <dt>Google アナリティクス（Google LLC）</dt>
+              <dd>
+                アクセス状況の分析に利用しています。Cookie を使って情報を集めますが、個人を特定する情報は含みません。
+                <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">
+                  Google によるデータの使用について
+                </a>
+              </dd>
+              <dt>Microsoft Clarity（Microsoft Corporation）</dt>
+              <dd>
+                ページ内でのクリックやスクロールなどの操作を分析し、サイトの改善に役立てるために利用しています。フォームに入力された文字は記録されないよう設定されています。
+                <a href="https://privacy.microsoft.com/ja-jp/privacystatement" target="_blank" rel="noopener noreferrer">
+                  Microsoft のプライバシーに関する声明
+                </a>
+              </dd>
+            </dl>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>4. Cookie の無効化について</h3>
+            <p>
+              Cookie の利用は、お使いのブラウザの設定で拒否できます。Google アナリティクスによる情報の収集は、
+              <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">
+                Google アナリティクス オプトアウト アドオン
+              </a>
+              でも止められます。なお、Cookie を無効にしても当サイトは問題なくご覧いただけます。
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>5. 第三者への提供</h3>
+            <p>
+              取得した個人情報は、ご本人の同意がある場合や法令に基づく場合を除き、第三者に提供することはありません（上記の外部サービスに保存・処理を任せる場合を除きます）。
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>6. 開示・訂正・削除のご依頼</h3>
+            <p>
+              ご本人から、お預かりしている個人情報の開示・訂正・削除のご依頼があった場合は、ご本人であることを確認したうえで、速やかに対応します。
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>7. 本ポリシーの変更</h3>
+            <p>
+              本ポリシーの内容は、必要に応じて予告なく変更することがあります。変更後の内容は、このページに掲載した時点から効力を持ちます。
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>8. お問い合わせ窓口</h3>
+            <p>
+              本ポリシーや個人情報の扱いに関するお問い合わせは、<a href="/contact">お問い合わせフォーム</a>よりご連絡ください。
+            </p>
+          </section>
+
+          <p class={styles.date}>制定日：{updatedAt}</p>
+        </div>
+      </SlideIn>
+    </div>
+  </section>
+</Layout>

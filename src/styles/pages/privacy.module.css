@@ -1,0 +1,91 @@
+.privacy {
+  margin-top: 90px;
+}
+
+.privacy_title {
+  text-align: center;
+  font-size: 65px;
+  margin-bottom: 100px;
+}
+
+/* contact と同じ白いカード */
+.card {
+  background-color: #fff;
+  color: #000;
+  border-radius: 10px;
+  padding: 80px;
+  line-height: 1.9;
+}
+
+.card a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.3s;
+}
+
+.card a:hover {
+  opacity: 0.6;
+}
+
+.lead {
+  margin-bottom: 20px;
+}
+
+.block {
+  padding-top: 40px;
+}
+
+.block p + p {
+  margin-top: 10px;
+}
+
+.heading {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.list {
+  margin: 8px 0;
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.list li + li {
+  margin-top: 6px;
+}
+
+.services dt {
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+.services dd a {
+  display: inline-block;
+  margin-left: 0.3em;
+}
+
+.date {
+  margin-top: 60px;
+  text-align: right;
+  color: #666;
+  font-size: 14px;
+}
+
+/* スマホ用 */
+@media screen and (max-width: 767px) {
+  .privacy_title {
+    font-size: 48px;
+    margin-bottom: 60px;
+  }
+
+  .card {
+    padding: 60px 25px;
+  }
+
+  .heading {
+    font-size: 17px;
+  }
+}
