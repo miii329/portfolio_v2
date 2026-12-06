@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://visionary-mate.vmworks.workers.dev/sitemap-index.xml

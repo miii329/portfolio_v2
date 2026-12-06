@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from "astro/config";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -17,7 +18,14 @@ export default defineConfig({
   }),
   // セッションは使わないので、KV の自動作成を止める
   session: false,
-  integrations: [react()],
+  integrations: [
+    react(),
+    // ビルドした全ページの一覧（/sitemap-index.xml）を作り、検索エンジンに渡す。
+    // ページ送り（/news/p/2 など）は一覧の続き、検索ページは検索語がないと中身がないので載せない
+    sitemap({
+      filter: (page) => !/\/p\/\d+\/?$/.test(page) && !page.includes("/news/search"),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
