@@ -1,0 +1,10 @@
+---
+// 英語版（/en/...）。中身は日本語版のページと共通で、URL から言語を判定して切り替える
+import Page from "../../news/[slug].astro";
+
+export { getStaticPaths } from "../../news/[slug].astro";
+
+const { article } = Astro.props;
+---
+
+<Page article={article} />

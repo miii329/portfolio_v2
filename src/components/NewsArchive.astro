@@ -9,7 +9,9 @@ import Pagination from "@/components/Pagination";
 import type { News } from "@/libs/microcms";
 import { cmsImage } from "@/libs/image";
 import { noImageSrc } from "@/libs/assets";
+import { getLang, localizePath } from "@/i18n";
 
+const lang = getLang(Astro.url);
 const noImage = await noImageSrc(600);
 
 type Props = {
@@ -25,14 +27,14 @@ const { news, totalCount, current } = Astro.props;
   <div class={`inner ${styles.news_content}`}>
     <SlideIn>
       <h2 class={`${styles.news_title} font-barlow`}>News</h2>
-      <SearchField client:load />
+      <SearchField client:load lang={lang} />
     </SlideIn>
     <SlideIn delay={0.8}>
       <ul class={styles.news_list}>
         {
           news.map((article, index) => (
             <SlideIn as="li" class={styles.news_item} delay={1.2 + index * 0.1}>
-              <a href={`/news/${article.id}`}>
+              <a href={localizePath(`/news/${article.id}`, lang)}>
                 <div class={styles.news_image}>
                   <img
                     src={article.thumbnail ? cmsImage(article.thumbnail.url, 600) : noImage}
@@ -65,7 +67,7 @@ const { news, totalCount, current } = Astro.props;
             </SlideIn>
           ))
         }
-        <Pagination totalCount={totalCount} current={current} type="news" />
+        <Pagination totalCount={totalCount} current={current} type="news" lang={lang} />
       </ul>
     </SlideIn>
   </div>

@@ -7,7 +7,10 @@ import SearchField from "@/components/SearchField";
 import { NEWS_LIST_LIMIT } from "@/constants";
 import { getNewsList } from "@/libs/microcms";
 import { noImageSrc } from "@/libs/assets";
+import { getLang, useTranslations } from "@/i18n";
 
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
 const noImage = await noImageSrc(400);
 
 // 検索はキーワードごとに結果が変わるので、リクエスト時に Cloudflare Workers 上で処理する
@@ -21,9 +24,9 @@ const { contents: news } = await getNewsList({ limit: NEWS_LIST_LIMIT, q });
   <section class={styles.news}>
     <div class={`inner ${styles.news_content}`}>
       <h2 class={`${styles.news_title} font-barlow`}>News</h2>
-      <SearchField client:load defaultQuery={q} />
+      <SearchField client:load defaultQuery={q} lang={lang} />
       <div class={styles2.news_base}>
-        {news.length === 0 ? <p>検索結果がありません</p> : <NewsList news={news} noImage={noImage} />}
+        {news.length === 0 ? <p>{t("news.noResults")}</p> : <NewsList news={news} noImage={noImage} lang={lang} />}
       </div>
     </div>
   </section>

@@ -8,7 +8,10 @@ import Date from "@/components/Date";
 import { getAllNews, type News } from "@/libs/microcms";
 import { cmsImage } from "@/libs/image";
 import { noImageSrc } from "@/libs/assets";
+import { getLang, localizePath, useTranslations } from "@/i18n";
 
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
 const noImage = await noImageSrc(1536);
 
 export const getStaticPaths = (async () => {
@@ -53,7 +56,7 @@ const fill = "position: absolute; inset: 0; width: 100%; height: 100%; object-fi
         <div class={styles.body} set:html={article.body ?? ""} />
 
         <div class={styles.news_button}>
-          <ButtonLink href="/news">News一覧へ</ButtonLink>
+          <ButtonLink href={localizePath("/news", lang)}>{t("news.backToList")}</ButtonLink>
         </div>
       </div>
     </div>

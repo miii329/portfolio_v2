@@ -2,21 +2,122 @@
 import Layout from "@/layouts/Layout.astro";
 import styles from "@/styles/pages/privacy.module.css";
 import SlideIn from "@/components/SlideIn.astro";
+import { getLang, localizePath } from "@/i18n";
 
-// 内容を変えたら、この日付も更新する
-const updatedAt = "2026年12月5日";
+const lang = getLang(Astro.url);
+
+// 内容を変えたら、この日付も更新する（英語版も）
+const updatedAt = lang === "en" ? "December 5, 2026" : "2026年12月5日";
+const meta =
+  lang === "en"
+    ? {
+        title: "Privacy Policy",
+        description:
+          "The privacy policy of Visionary Mate: what we collect through the contact form and how we use analytics tools.",
+      }
+    : {
+        title: "プライバシーポリシー",
+        description:
+          "Visionary Mate のプライバシーポリシーです。お問い合わせで取得する情報や、アクセス解析ツールの利用について記載しています。",
+      };
 ---
 
-<Layout
-  title="プライバシーポリシー"
-  description="Visionary Mate のプライバシーポリシーです。お問い合わせで取得する情報や、アクセス解析ツールの利用について記載しています。"
->
+<Layout title={meta.title} description={meta.description}>
   <section class={styles.privacy}>
     <div class="inner">
       <SlideIn>
         <h2 class={`${styles.privacy_title} font-barlow`}>Privacy Policy</h2>
       </SlideIn>
       <SlideIn delay={0.8}>
+        {lang === "en" ? (
+        <div class={styles.card}>
+          <p class={styles.lead}>
+            Visionary Mate ("this site") takes care to protect the personal information of everyone who uses it. This policy explains what information we collect and how we handle it.
+          </p>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>1. Information we collect</h3>
+            <p>This site may collect the following information.</p>
+            <ul class={styles.list}>
+              <li>Information you enter in the contact form (name, company, email address and message)</li>
+              <li>
+                Information collected automatically by analytics tools (pages viewed, clicks and scrolling on a page, device and browser type, IP address, and identifiers such as cookies)
+              </li>
+            </ul>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>2. How we use it</h3>
+            <ul class={styles.list}>
+              <li>To answer your inquiries and contact you about your requests</li>
+              <li>To understand how this site is used and improve its content and usability</li>
+            </ul>
+            <p>We do not use the information beyond these purposes.</p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>3. External services</h3>
+            <p>This site uses the following external services. Please see each service's privacy policy for how it handles information.</p>
+            <dl class={styles.services}>
+              <dt>Zoho CRM (Zoho Corporation)</dt>
+              <dd>
+                Used to store and manage inquiries.
+                <a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener noreferrer">Zoho Privacy Policy</a>
+              </dd>
+              <dt>Google Analytics (Google LLC)</dt>
+              <dd>
+                Used to analyze site traffic. It collects information with cookies, but this does not include information that identifies you personally.
+                <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a>
+              </dd>
+              <dt>Microsoft Clarity (Microsoft Corporation)</dt>
+              <dd>
+                Used to analyze interactions such as clicks and scrolling to improve the site. It is set up so that text typed into forms is not recorded.
+                <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>
+              </dd>
+            </dl>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>4. Disabling cookies</h3>
+            <p>
+              You can refuse cookies in your browser settings. You can also stop Google Analytics from collecting data with the
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
+              This site works normally with cookies disabled.
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>5. Sharing with third parties</h3>
+            <p>
+              We do not share personal information with third parties except with your consent or where required by law (other than entrusting storage and processing to the external services above).
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>6. Requests for disclosure, correction or deletion</h3>
+            <p>
+              If you ask us to disclose, correct or delete the personal information we hold about you, we will respond promptly after confirming your identity.
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>7. Changes to this policy</h3>
+            <p>
+              We may change this policy without notice when needed. Changes take effect when they are posted on this page.
+            </p>
+          </section>
+
+          <section class={styles.block}>
+            <h3 class={styles.heading}>8. Contact</h3>
+            <p>
+              For questions about this policy or how we handle personal information, please use the <a href={localizePath("/contact", lang)}>contact form</a>.
+            </p>
+          </section>
+
+          <p class={styles.date}>Established: {updatedAt}</p>
+          <p class={styles.date}>The Japanese version of this policy prevails if the two versions differ.</p>
+        </div>
+        ) : (
         <div class={styles.card}>
           <p class={styles.lead}>
             Visionary Mate（以下「当サイト」）は、当サイトをご利用の皆さまの個人情報を大切に扱います。当サイトで取得する情報とその扱いについて、以下のとおり定めます。
@@ -114,6 +215,7 @@ const updatedAt = "2026年12月5日";
 
           <p class={styles.date}>制定日：{updatedAt}</p>
         </div>
+        )}
       </SlideIn>
     </div>
   </section>

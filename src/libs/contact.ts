@@ -4,6 +4,7 @@ import {
   ZOHO_CLIENT_SECRET,
   ZOHO_REFRESH_TOKEN,
 } from "astro:env/server";
+import { useTranslations, type Lang } from "@/i18n";
 
 export type FormState = {
   status: "success" | "error" | "";
@@ -17,11 +18,6 @@ type ContactInput = {
   message: string;
 };
 
-const SEND_ERROR: FormState = {
-  status: "error",
-  message: "お問い合わせの送信に失敗しました。時間をおいて再度お試しください。",
-};
-
 function validateEmail(email: string) {
   const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return pattern.test(email);
@@ -32,14 +28,15 @@ function getField(formData: FormData, key: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function validate(input: ContactInput): FormState | null {
-  if (!input.name) return { status: "error", message: "お名前は必須項目です。" };
-  if (!input.email) return { status: "error", message: "メールアドレスは必須項目です。" };
+function validate(input: ContactInput, lang: Lang): FormState | null {
+  const t = useTranslations(lang);
+  if (!input.name) return { status: "error", message: t("form.errorName") };
+  if (!input.email) return { status: "error", message: t("form.errorEmail") };
   if (!validateEmail(input.email)) {
-    return { status: "error", message: "メールアドレスの形式が誤っています。" };
+    return { status: "error", message: t("form.errorEmailFormat") };
   }
   if (!input.message) {
-    return { status: "error", message: "お問い合わせ内容を入力してください。" };
+    return { status: "error", message: t("form.errorMessage") };
   }
   return null;
 }
@@ -97,6 +94,9 @@ async function createZohoLead(input: ContactInput) {
 }
 
 export async function submitContact(formData: FormData): Promise<FormState> {
+  // フォームが送ってきた言語でメッセージを返す（英語ページからなら英語）
+  const lang: Lang = getField(formData, "lang") === "en" ? "en" : "ja";
+  const t = useTranslations(lang);
   const input: ContactInput = {
     name: getField(formData, "name"),
     company: getField(formData, "company"),
@@ -104,17 +104,17 @@ export async function submitContact(formData: FormData): Promise<FormState> {
     message: getField(formData, "message"),
   };
 
-  const error = validate(input);
+  const error = validate(input, lang);
   if (error) return error;
 
   try {
     await createZohoLead(input);
   } catch (e) {
     console.error(e);
-    return SEND_ERROR;
+    return { status: "error", message: t("form.error") };
   }
   return {
     status: "success",
-    message: "お問い合わせを送信しました。内容確認後、ご連絡致します。",
+    message: t("form.success"),
   };
 }
