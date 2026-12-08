@@ -16,9 +16,49 @@
   align-items: center;
 }
 
+.header_right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* 言語切り替え（JA / EN）。今の言語を白、もう一方を薄くする */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  order: 1; /* PC ではメニューの右（いちばん右）に置く */
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--color-gray2);
+}
+
+.lang a {
+  transition: color 0.3s;
+}
+
+.lang a:hover {
+  color: var(--color-white);
+}
+
+.lang .lang_current {
+  color: var(--color-white);
+}
+
 /* SP */
 @media (max-width: 767px) {
   .header {
     padding: 20px 20px;
+  }
+
+  .header_right {
+    gap: 14px;
+  }
+
+  /* メニューを開いても切り替えが押せるよう、メニューの黒い背景より前に出す */
+  .lang {
+    order: 0; /* SP ではハンバーガーボタンの左に置く */
+    position: relative;
+    z-index: 10000;
   }
 }

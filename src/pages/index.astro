@@ -11,38 +11,88 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { TOP_NEWS_LIMIT } from "@/constants";
 import { getNewsList } from "@/libs/microcms";
 import { noImageSrc } from "@/libs/assets";
+import { getLang, localizePath } from "@/i18n";
 
+const lang = getLang(Astro.url);
 const noImage = await noImageSrc(800);
 
 const news = await getNewsList({ limit: TOP_NEWS_LIMIT });
 
-const concepts = [
-  {
-    title: "デザインから実装まで",
-    text: "デザインも分かるエンジニアとして、アプリ・Web・LP制作のデザインから実装まで幅広く承っています。",
+const copy = {
+  ja: {
+    fvSubtitle: ["ニーズを形にする、", "WEB制作とアプリ開発。"],
+    fvLead: ["あなたのビジョンを、", "デジタルの力で形にする。"],
+    conceptSub: "方針",
+    conceptLead: ["デザインと技術の両面から、", "「よき相談相手」", "に。"],
+    concepts: [
+      {
+        title: "デザインから実装まで",
+        text: "デザインも分かるエンジニアとして、アプリ・Web・LP制作のデザインから実装まで幅広く承っています。",
+      },
+      {
+        title: "理想をともに考える",
+        text: "依頼者の描く理想をともに考え、デザインと技術の両面から最適な解決策を提案することを心がけています。",
+      },
+      {
+        title: "意思決定をスムーズに",
+        text: "制作過程における「決めること」の多さは、ご依頼者様にとって大きな負担になりがちです。だからこそ「よき相談相手」として具体的な提案を行い、意思決定をスムーズにサポートします。",
+      },
+    ],
+    productsSub: "自社サービス",
+    productsLead: "受託制作のかたわら、自社サービスの企画・デザイン・開発・運営を行っています。",
+    products: {
+      "Find Good": "スキルを持って個人で働くクリエイターと、その力を必要としている人・企業をつなぐサービスです。",
+      KnowMe: "SNSも作品も、ひとつのプロフィールに。リンクと写真を並べて、自分らしいページをつくれるサービスです。",
+    },
+    clientsSub: "お取引・協業実績",
+    contactSub: "お問い合わせ",
+    contactText: "制作のご依頼やご質問など、お気軽にお問い合わせください。",
   },
-  {
-    title: "理想をともに考える",
-    text: "依頼者の描く理想をともに考え、デザインと技術の両面から最適な解決策を提案することを心がけています。",
+  en: {
+    fvSubtitle: ["Web and app development ", "that turns needs into form."],
+    fvLead: ["Your vision,", "brought to life in digital."],
+    conceptSub: "Approach",
+    conceptLead: ["Through both design and engineering,", "a trusted partner", " for your project."],
+    concepts: [
+      {
+        title: "From design to build",
+        text: "As an engineer who also designs, I take on apps, websites and landing pages all the way from design to implementation.",
+      },
+      {
+        title: "Shaping the ideal together",
+        text: "I work through your vision with you and propose the best solution from both the design and the technical side.",
+      },
+      {
+        title: "Smoother decisions",
+        text: "The sheer number of decisions in a project can weigh heavily on clients. As a trusted partner, I make concrete proposals so you can decide with confidence.",
+      },
+    ],
+    productsSub: "Our own services",
+    productsLead: "Alongside client work, I plan, design, build and run services of my own.",
+    products: {
+      "Find Good": "A service that connects independent creators with the people and companies who need their skills.",
+      KnowMe: "Your social links and work, in one profile. Line up links and photos to build a page that feels like you.",
+    },
+    clientsSub: "Clients and collaborators",
+    contactSub: "Get in touch",
+    contactText: "Have a project in mind or a question? Feel free to reach out.",
   },
-  {
-    title: "意思決定をスムーズに",
-    text: "制作過程における「決めること」の多さは、ご依頼者様にとって大きな負担になりがちです。だからこそ「よき相談相手」として具体的な提案を行い、意思決定をスムーズにサポートします。",
-  },
-];
+}[lang];
+
+const concepts = copy.concepts;
 
 const products = [
   {
     name: "Find Good",
     url: "https://find-good.vmworks.workers.dev",
     image: "/image/products/find-good.png",
-    text: "スキルを持って個人で働くクリエイターと、その力を必要としている人・企業をつなぐサービスです。",
+    text: copy.products["Find Good"],
   },
   {
     name: "KnowMe",
     url: "https://know-me.vmworks.workers.dev",
     image: "/image/products/know-me.png",
-    text: "SNSも作品も、ひとつのプロフィールに。リンクと写真を並べて、自分らしいページをつくれるサービスです。",
+    text: copy.products.KnowMe,
   },
 ];
 ---
@@ -57,13 +107,13 @@ const products = [
           <SplitText text="Mate" delayOffset={0.8} />
         </h1>
         <p class={styles.fv_subtitle + " mt-[16px]!"}>
-          ニーズを形にする、
+          {copy.fvSubtitle[0]}
           <br class="sm:hidden" />
-          WEB制作とアプリ開発。
+          {copy.fvSubtitle[1]}
         </p>
         <div class={styles.fv_lead}>
-          <p class="whitespace-nowrap">あなたのビジョンを、</p>
-          <p class="whitespace-nowrap">デジタルの力で形にする。</p>
+          <p class="whitespace-nowrap">{copy.fvLead[0]}</p>
+          <p class="whitespace-nowrap">{copy.fvLead[1]}</p>
         </div>
       </div>
     </section>
@@ -74,14 +124,14 @@ const products = [
           <div class={styles.concept_layout}>
             <div class={styles.concept_heading}>
               <h2 class="section_title font-barlow">Concept</h2>
-              <h3>方針</h3>
+              <h3>{copy.conceptSub}</h3>
             </div>
 
             <div>
               <p class={styles.concept_lead}>
-                デザインと技術の両面から、
+                {copy.conceptLead[0]}
                 <br />
-                <span class={styles.concept_mark}>「よき相談相手」</span>に。
+                <span class={styles.concept_mark}>{copy.conceptLead[1]}</span>{copy.conceptLead[2]}
               </p>
 
               <ol class={styles.concept_list}>
@@ -111,9 +161,9 @@ const products = [
           <div class={styles.products_layout}>
             <div class={styles.products_heading}>
               <h2 class="section_title font-barlow">Products</h2>
-              <h3>自社サービス</h3>
+              <h3>{copy.productsSub}</h3>
               <p class={styles.products_lead}>
-                受託制作のかたわら、自社サービスの企画・デザイン・開発・運営を行っています。
+                {copy.productsLead}
               </p>
             </div>
 
@@ -158,7 +208,7 @@ const products = [
       <SlideIn>
         <section class={`inner ${styles.clients} py-[160px]! max-md:py-[100px]!`}>
           <h2 class="section_title leading-none pb-[16px]! font-barlow">SELECTED CLIENTS</h2>
-          <h3>お取引・協業実績</h3>
+          <h3>{copy.clientsSub}</h3>
           <ClientList />
         </section>
       </SlideIn>
@@ -166,17 +216,17 @@ const products = [
 
     <div class="bg-black">
       <section class="inner py-[160px]! max-md:py-[100px]!">
-        <NewsFeature news={news.contents} noImage={noImage} />
+        <NewsFeature news={news.contents} noImage={noImage} lang={lang} />
       </section>
     </div>
 
     <section class="inner relative overflow-hidden flex items-center justify-center py-[160px]! max-md:py-[100px]!">
       <SlideIn>
         <div class={"relative z-10 bg-white text-black py-[30px]! px-[50px]! rounded-lg " + styles.contactBox}>
-          <a href="/contact" rel="noopener noreferrer">
+          <a href={localizePath("/contact", lang)} rel="noopener noreferrer">
             <h2 class="section_title font-barlow">Contact</h2>
-            <h3>お問い合わせ</h3>
-            <p>制作のご依頼やご質問など、お気軽にお問い合わせください。</p>
+            <h3>{copy.contactSub}</h3>
+            <p>{copy.contactText}</p>
             <p class="inline-flex w-full justify-end mt-[32px]! font-barlow">
               contact me
               <ArrowRight />

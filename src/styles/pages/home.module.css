@@ -94,6 +94,13 @@
   font-size: 25px;
 }
 
+/* 英語は文字を立てると読みにくいので、行ごと 90 度回して縦に流す */
+:global(html[lang="en"]) .fv .fv_lead {
+  text-orientation: mixed;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
 /* concept */
 .concept {
   padding-top: 160px;

@@ -3,6 +3,13 @@ import Layout from "@/layouts/Layout.astro";
 import styles from "@/styles/pages/contact.module.css";
 import SlideIn from "@/components/SlideIn.astro";
 import ContactForm from "@/components/ContactForm";
+import { getLang } from "@/i18n";
+
+const lang = getLang(Astro.url);
+const description =
+  lang === "en"
+    ? ["For questions or project inquiries, please use the form below.", "I will get back to you after reviewing your message."]
+    : ["ご質問、ご相談は下記フォームよりお問い合わせください。", "内容確認後、ご連絡致します。"];
 ---
 
 <Layout>
@@ -19,12 +26,12 @@ import ContactForm from "@/components/ContactForm";
         <div class={styles.form_base}>
           <SlideIn delay={1.2}>
             <p class={styles.contact_description}>
-              ご質問、ご相談は下記フォームよりお問い合わせください。
+              {description[0]}
               <br />
-              内容確認後、ご連絡致します。
+              {description[1]}
             </p>
           </SlideIn>
-          <ContactForm client:load />
+          <ContactForm client:load lang={lang} />
         </div>
       </SlideIn>
     </div>

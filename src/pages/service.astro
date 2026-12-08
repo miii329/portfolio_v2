@@ -3,6 +3,57 @@ import Layout from "@/layouts/Layout.astro";
 import styles from "@/styles/pages/service.module.css";
 import SlideIn from "@/components/SlideIn.astro";
 import LocalImage from "@/components/LocalImage.astro";
+import { getLang } from "@/i18n";
+
+const lang = getLang(Astro.url);
+const images = ["/image/HPLP.png", "/image/Banner.png", "/image/UIUX.png", "/image/Maintenance.png"];
+const copy = {
+  ja: [
+    {
+      alt: "HP/LP制作",
+      title: "HP/LP/アプリ制作",
+      text: "Next.js・microCMSを活用したJamstack構成のWebサイトや、LP制作を行っています。アナリティクス導入やCRM連携など、マーケティングを意識した実装にも対応可能です。",
+    },
+    {
+      alt: "バナー制作",
+      title: "バナー制作",
+      text: "Webサイト・SNS・広告用のバナー制作を行っています。目的や訴求内容に合わせたデザインをご提案します。",
+    },
+    {
+      alt: "UIUX改善",
+      title: "UIUX改善",
+      text: "ユーザー行動を意識した UI / UX 改善を行い、離脱防止やコンバージョン向上を目指します。",
+    },
+    {
+      alt: "保守運用管理",
+      title: "保守運用管理",
+      text: "サイトにおいて、コンテンツ更新、ビルド・デプロイ管理、軽微な改修、表示確認など、継続的な保守・運用をご支援します。",
+    },
+  ],
+  en: [
+    {
+      alt: "Website and landing page development",
+      title: "Websites, LPs and apps",
+      text: "I build Jamstack websites and landing pages with tools such as Next.js and microCMS, including marketing-minded work like analytics setup and CRM integration.",
+    },
+    {
+      alt: "Banner design",
+      title: "Banner design",
+      text: "I design banners for websites, social media and ads, tailored to your goals and message.",
+    },
+    {
+      alt: "UI/UX improvement",
+      title: "UI/UX improvement",
+      text: "I improve UI and UX based on how users actually behave, aiming to reduce drop-off and raise conversions.",
+    },
+    {
+      alt: "Maintenance and operations",
+      title: "Maintenance and operations",
+      text: "I provide ongoing support for your site: content updates, build and deploy management, small fixes and display checks.",
+    },
+  ],
+}[lang];
+const services = copy.map((item, i) => ({ ...item, image: images[i] }));
 ---
 
 <Layout>
@@ -19,79 +70,26 @@ import LocalImage from "@/components/LocalImage.astro";
       <SlideIn delay={0.8}>
         <div class={styles.service_base}>
           <ul class={styles.service_list}>
-            <SlideIn as="li" class={styles.service_item} delay={1.2}>
-            <div class={styles["service__item-image"]}>
-              <LocalImage
-                class={`md:max-w-none ${styles.image}`}
-                src="/image/HPLP.png"
-                alt="HP/LP制作"
-                width={300}
-                height="200"
-              />
-              <p class="mt-2.5!">HP/LP/アプリ制作</p>
-            </div>
-            <div class={styles["service__item-text"]}>
-              <p>
-                Next.js・microCMSを活用したJamstack構成のWebサイトや、LP制作を行っています。
-                アナリティクス導入やCRM連携など、マーケティングを意識した実装にも対応可能です。
-              </p>
-            </div>
-          </SlideIn>
-          <SlideIn as="li" class={styles.service_item} delay={1.3}>
-            <div class={styles["service__item-image"]}>
-              <LocalImage
-                class={`md:max-w-none ${styles.image}`}
-                src="/image/Banner.png"
-                alt="バナー制作"
-                width={300}
-                height="200"
-              />
-              <p class="mt-2.5!">バナー制作</p>
-            </div>
-            <div class={styles["service__item-text"]}>
-              <p>
-                Webサイト・SNS・広告用のバナー制作を行っています。目的や訴求内容に合わせたデザインをご提案します。
-              </p>
-            </div>
-          </SlideIn>
-          <SlideIn as="li" class={styles.service_item} delay={1.4}>
-            <div class={styles["service__item-image"]}>
-              <LocalImage
-                class={`md:max-w-none ${styles.image}`}
-                src="/image/UIUX.png"
-                alt="UIUX改善"
-                width={300}
-                height="200"
-              />
-              <p class="mt-2.5!">UIUX改善</p>
-            </div>
-            <div class={styles["service__item-text"]}>
-              <p>
-                ユーザー行動を意識した UI / UX
-                改善を行い、離脱防止やコンバージョン向上を目指します。
-              </p>
-            </div>
-          </SlideIn>
-          <SlideIn as="li" class={styles.service_item} delay={1.5}>
-            <div class={styles["service__item-image"]}>
-              <LocalImage
-                class={`md:max-w-none ${styles.image}`}
-                src="/image/Maintenance.png"
-                alt="保守運用管理"
-                width={300}
-                height="200"
-              />
-              <p class="mt-2.5!">保守運用管理</p>
-            </div>
-            <div class={styles["service__item-text"]}>
-              <p>
-                サイトにおいて、
-                コンテンツ更新、ビルド・デプロイ管理、軽微な改修、表示確認など、
-                継続的な保守・運用をご支援します。
-              </p>
-            </div>
-          </SlideIn>
-        </ul>
+            {
+              services.map((item, index) => (
+                <SlideIn as="li" class={styles.service_item} delay={1.2 + index * 0.1}>
+                  <div class={styles["service__item-image"]}>
+                    <LocalImage
+                      class={`md:max-w-none ${styles.image}`}
+                      src={item.image}
+                      alt={item.alt}
+                      width={300}
+                      height="200"
+                    />
+                    <p class="mt-2.5!">{item.title}</p>
+                  </div>
+                  <div class={styles["service__item-text"]}>
+                    <p>{item.text}</p>
+                  </div>
+                </SlideIn>
+              ))
+            }
+          </ul>
       </div>
       </SlideIn>
     </div>

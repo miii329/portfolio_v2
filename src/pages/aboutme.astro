@@ -4,6 +4,23 @@ import styles from "@/styles/pages/aboutme.module.css";
 import SlideIn from "@/components/SlideIn.astro";
 import SkillIcon from "@/components/SkillIcon.astro";
 import LocalImage from "@/components/LocalImage.astro";
+import { getLang } from "@/i18n";
+
+const lang = getLang(Astro.url);
+const copy = {
+  ja: {
+    profile:
+      "Web制作会社や広告制作会社で2年ほどWeb開発業務に従事し、現在は自社プロダクトの開発・改善に携わっています。アプリケーション開発だけでなく、データ分析や基盤周りなど、幅広いエンジニアリング業務に取り組んでいます。",
+    skillIntro: "以下、私のスキルセットです。",
+    skillNote: "サイト制作は、JAMstack構成を推しています。",
+  },
+  en: {
+    profile:
+      "After about two years of web development at a web production company and an advertising agency, I now build and improve in-house products. Beyond application development, I work across a wide range of engineering, including data analysis and infrastructure.",
+    skillIntro: "Here is my skill set.",
+    skillNote: "For websites, I recommend a Jamstack architecture.",
+  },
+}[lang];
 ---
 
 <Layout>
@@ -31,7 +48,7 @@ import LocalImage from "@/components/LocalImage.astro";
           <div class={styles.profile_text}>
             <h3 class="text-[50px]! font-barlow">Profile</h3>
             <p>
-              Web制作会社や広告制作会社で2年ほどWeb開発業務に従事し、現在は自社プロダクトの開発・改善に携わっています。アプリケーション開発だけでなく、データ分析や基盤周りなど、幅広いエンジニアリング業務に取り組んでいます。
+              {copy.profile}
             </p>
             <p>
               GitHub:
@@ -59,9 +76,9 @@ import LocalImage from "@/components/LocalImage.astro";
             <h3 class="text-[50px]! font-barlow">
               Skill
             </h3>
-            <p>以下、私のスキルセットです。</p>
+            <p>{copy.skillIntro}</p>
             <p class="mb-[30px]!">
-              サイト制作は、JAMstack構成を推しています。
+              {copy.skillNote}
             </p>
           </SlideIn>
           <SlideIn as="dl" class={styles.skill_section} delay={1.3}>

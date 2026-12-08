@@ -6,7 +6,9 @@ import Pagination from "@/components/Pagination";
 import type { Works } from "@/libs/microcms";
 import { cmsImage } from "@/libs/image";
 import { noImageSrc } from "@/libs/assets";
+import { getLang, localizePath } from "@/i18n";
 
+const lang = getLang(Astro.url);
 const noImage = await noImageSrc(600);
 
 type Props = {
@@ -29,7 +31,7 @@ const { works, totalCount, current } = Astro.props;
         {
           works.map((work, index) => (
             <SlideIn as="li" class={styles.works_item} delay={1.2 + index * 0.1}>
-              <a class="md:gap-12.5" href={`/works/${work.id}`}>
+              <a class="md:gap-12.5" href={localizePath(`/works/${work.id}`, lang)}>
                 <div class={styles["works__item-images"]}>
                   <div class={styles.works_image}>
                     <img
@@ -53,7 +55,7 @@ const { works, totalCount, current } = Astro.props;
             </SlideIn>
           ))
         }
-        <Pagination totalCount={totalCount} current={current} />
+        <Pagination totalCount={totalCount} current={current} lang={lang} />
       </ul>
     </SlideIn>
   </div>

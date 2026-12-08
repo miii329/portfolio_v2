@@ -1,13 +1,50 @@
 ---
 import styles from "./index.module.css";
 import Menu from "../Menu";
+import { localizePath, switchLangPath, useTranslations, type Lang } from "@/i18n";
+
+type Props = {
+  lang: Lang;
+  /** 今のページのパス。言語切り替えで同じページの別言語へ移るのに使う */
+  pathname: string;
+};
+
+const { lang, pathname } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { label: t("nav.news"), href: localizePath("/news", lang) },
+  { label: t("nav.works"), href: localizePath("/works", lang) },
+  { label: t("nav.service"), href: localizePath("/service", lang) },
+  { label: t("nav.aboutme"), href: localizePath("/aboutme", lang) },
+  { label: t("nav.contact"), href: localizePath("/contact", lang) },
+];
 ---
 
 <header class={styles.header}>
   <div class={styles.header_content}>
     <h1 class={`${styles.header_title} font-barlow`}>
-      <a href="/">Visionary Mate</a>
+      <a href={localizePath("/", lang)}>Visionary Mate</a>
     </h1>
-    <Menu client:load />
+    <div class={styles.header_right}>
+      <nav class={`${styles.lang} font-barlow`} aria-label={t("lang.switch")}>
+        <a
+          href={switchLangPath(pathname, "ja")}
+          hreflang="ja"
+          lang="ja"
+          class={lang === "ja" ? styles.lang_current : ""}
+          aria-current={lang === "ja" ? "true" : undefined}>JA</a
+        >
+        <span aria-hidden="true">/</span>
+        <a
+          href={switchLangPath(pathname, "en")}
+          hreflang="en"
+          lang="en"
+          class={lang === "en" ? styles.lang_current : ""}
+          aria-current={lang === "en" ? "true" : undefined}>EN</a
+        >
+      </nav>
+      <Menu client:load links={links} toggleLabel={t("nav.toggle")} />
+    </div>
   </div>
 </header>

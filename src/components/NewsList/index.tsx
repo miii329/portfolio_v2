@@ -4,20 +4,22 @@ import SlideIn from "../SlideIn";
 import Date from "../Date";
 import type { News } from "@/libs/microcms";
 import { cmsImage, fillContain } from "@/libs/image";
+import { localizePath, type Lang } from "@/i18n";
 
 type Props = {
   news: News[];
   /** サムネイルがないときの画像の URL */
   noImage: string;
+  lang?: Lang;
 };
 
-export default function NewsList({ news, noImage }: Props) {
+export default function NewsList({ news, noImage, lang = "ja" }: Props) {
   return (
     <SlideIn delay={0.2}>
       <ul className={styles.news_list}>
         {news.map((article, index) => (
           <SlideIn as="li" key={article.id} className={styles.news_item} delay={0.6 + index * 0.1}>
-            <a href={`/news/${article.id}`} className={styles.news_link}>
+            <a href={localizePath(`/news/${article.id}`, lang)} className={styles.news_link}>
               <div className={styles.news_image}>
                 <img
                   src={article.thumbnail ? cmsImage(article.thumbnail.url, 400) : noImage}

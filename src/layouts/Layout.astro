@@ -8,6 +8,7 @@ import barlow400 from "@fontsource/barlow-condensed/files/barlow-condensed-latin
 import barlow700 from "@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url";
 import Header from "@/components/Header/Header.astro";
 import Footer from "@/components/Footer";
+import { getLang, switchLangPath, useTranslations } from "@/i18n";
 
 type OgImage = { url: string; width: number; height: number; alt: string };
 
@@ -20,12 +21,19 @@ type Props = {
 };
 
 const SITE_NAME = "Visionary Mate";
-const DEFAULT_DESCRIPTION =
-  "デザイナー兼エンジニアとして、WEBサイト開発やアプリ開発を行っています。実務や個人開発を通して得た学びや気づきを整理し、記録・発信しています。";
-const DEFAULT_TWITTER_DESCRIPTION =
-  "デザイナー兼エンジニアとして、WEBサイト開発やアプリ開発を行っています。";
 
 const { title, description, ogImage, ogType = "website" } = Astro.props;
+
+// 言語は URL で決まる（/en/... なら英語）
+const lang = getLang(Astro.url);
+const t = useTranslations(lang);
+const DEFAULT_DESCRIPTION = t("meta.description");
+const DEFAULT_TWITTER_DESCRIPTION = t("meta.twitterDescription");
+// 同じページの日本語版・英語版の URL（検索エンジンに、言語違いのページだと伝える）
+const alternates = {
+  ja: new URL(switchLangPath(Astro.url.pathname, "ja"), Astro.site).toString(),
+  en: new URL(switchLangPath(Astro.url.pathname, "en"), Astro.site).toString(),
+};
 
 const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const ogTitle = title ?? SITE_NAME;
@@ -43,7 +51,7 @@ const CLARITY_ID = "znzcr0k8fj";
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
@@ -52,6 +60,9 @@ const CLARITY_ID = "znzcr0k8fj";
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ja" href={alternates.ja} />
+    <link rel="alternate" hreflang="en" href={alternates.en} />
+    <link rel="alternate" hreflang="x-default" href={alternates.ja} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Google Search Console の所有確認（旧サイト用と新サイト用。アカウントごとに値が違う） -->
@@ -66,7 +77,8 @@ const CLARITY_ID = "znzcr0k8fj";
     <meta property="og:image:width" content={String(image.width)} />
     <meta property="og:image:height" content={String(image.height)} />
     <meta property="og:image:alt" content={image.alt} />
-    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "ja_JP"} />
+    <meta property="og:locale:alternate" content={lang === "en" ? "ja_JP" : "en_US"} />
     <meta property="og:type" content={ogType} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -121,9 +133,9 @@ const CLARITY_ID = "znzcr0k8fj";
         <source src="/video/contact_movie.mp4" type="video/mp4" />
       </video>
     </div>
-    <Header />
+    <Header lang={lang} pathname={Astro.url.pathname} />
     <slot />
-    <Footer />
+    <Footer lang={lang} />
 
     <script>
       // SlideIn：画面に入った要素に data-visible を付けて表示する

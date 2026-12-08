@@ -1,16 +1,23 @@
 import styles from "./index.module.css";
+import { localizePath, useTranslations, type Lang } from "@/i18n";
 
-// フッターに並べるリンク（今サイトにある情報だけを使う）
-const columns = [
+type Props = {
+  lang: Lang;
+};
+
+// フッターに並べるリンク（今サイトにある情報だけを使う）。Menu は表示中の言語に合わせる
+const getColumns = (lang: Lang) => {
+  const t = useTranslations(lang);
+  return [
   {
     title: "Menu",
     links: [
-      { label: "ニュース", href: "/news" },
-      { label: "制作事例", href: "/works" },
-      { label: "できること", href: "/service" },
-      { label: "運営者情報", href: "/aboutme" },
-      { label: "お問い合わせ", href: "/contact" },
-      { label: "プライバシーポリシー", href: "/privacy" },
+      { label: t("nav.news"), href: localizePath("/news", lang) },
+      { label: t("nav.works"), href: localizePath("/works", lang) },
+      { label: t("nav.service"), href: localizePath("/service", lang) },
+      { label: t("nav.aboutme"), href: localizePath("/aboutme", lang) },
+      { label: t("nav.contact"), href: localizePath("/contact", lang) },
+      { label: t("nav.privacy"), href: localizePath("/privacy", lang) },
     ],
   },
   {
@@ -28,9 +35,12 @@ const columns = [
       { label: "Zenn", href: "https://zenn.dev/hey_miii", external: true },
     ],
   },
-];
+  ];
+};
 
-export default function Footer() {
+export default function Footer({ lang }: Props) {
+  const columns = getColumns(lang);
+  const t = useTranslations(lang);
   // ビルドした年を入れておき、開いた時点の年とずれていればページ側のスクリプトで書き換える
   const year = new Date().getFullYear();
 
@@ -38,7 +48,7 @@ export default function Footer() {
     <footer className={`${styles.footer} py-[100px]! max-md:py-[70px]!`}>
       <div className={`inner ${styles.layout}`}>
         <div className={styles.brand}>
-          <a href="/" aria-label="Go to top page">
+          <a href={localizePath("/", lang)} aria-label="Go to top page">
             <p className={`${styles.logo} font-barlow`}>Visionary Mate</p>
           </a>
           <p className={`${styles.tagline} font-barlow`}>
@@ -48,7 +58,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className={styles.columns} aria-label="フッターメニュー">
+        <nav className={styles.columns} aria-label={t("nav.footer")}>
           {columns.map((column) => (
             <div key={column.title}>
               <p className={`${styles.column_title} font-barlow`}>{column.title}</p>

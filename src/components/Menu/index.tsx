@@ -4,31 +4,25 @@ import cx from "classnames";
 import { MenuOpen } from "../icon/menu-open";
 import { MenuClose } from "../icon/menu-close";
 
-export default function Menu() {
+type Props = {
+  /** 表示中の言語に合わせた文言と URL（Header で用意する） */
+  links: { label: string; href: string }[];
+  toggleLabel: string;
+};
+
+export default function Menu({ links, toggleLabel }: Props) {
   const [isOpen, setIsOpen] = useState(false);
-  //   const open = () => setIsOpen(true);
-  //   const close = () => setIsOpen(false);
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
     <>
       <nav className={cx(styles.menu_nav, isOpen && styles.open)}>
         <ul>
-          <li>
-            <a href="/news">ニュース</a>
-          </li>
-          <li>
-            <a href="/works">制作事例</a>
-          </li>
-          <li>
-            <a href="/service">できること</a>
-          </li>
-          <li>
-            <a href="/aboutme">運営者情報</a>
-          </li>
-          <li>
-            <a href="/contact">お問い合わせ</a>
-          </li>
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -36,7 +30,7 @@ export default function Menu() {
         id="btn03"
         className={cx(styles.menu_button, isOpen && "active")}
         onClick={toggleMenu}
-        aria-label="メニューを開閉"
+        aria-label={toggleLabel}
       >
         <div>
           {isOpen ? (
