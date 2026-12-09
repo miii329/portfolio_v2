@@ -88,34 +88,68 @@ const CLARITY_ID = "znzcr0k8fj";
 
     <slot name="head" />
 
-    <!-- Google Analytics -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
-    <script is:inline define:vars={{ GA_ID }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      window.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", GA_ID);
-    </script>
-
-    <!-- Microsoft Clarity（ヒートマップ）。手元の pnpm dev では記録しない -->
+    <!--
+      アクセス解析（Google Analytics と Microsoft Clarity）。本番だけで動かし、手元の pnpm dev では記録しない。
+      自分のアクセスを外すには、その端末のブラウザで一度 ?notrack を付けて開く（戻すときは ?track）。
+      印は localStorage に残るので、回線（Wi-Fi / モバイル）が変わっても除外が続く。
+    -->
     {
       import.meta.env.PROD && (
-        <script is:inline define:vars={{ CLARITY_ID }}>
-          (function (c, l, a, r, i, t, y) {
-            c[a] =
-              c[a] ||
-              function () {
-                (c[a].q = c[a].q || []).push(arguments);
-              };
-            t = l.createElement(r);
-            t.async = 1;
-            t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t, y);
-          })(window, document, "clarity", "script", CLARITY_ID);
+        <script is:inline define:vars={{ GA_ID, CLARITY_ID }}>
+          (function () {
+            var KEY = "vm-notrack";
+            var params = new URLSearchParams(location.search);
+            var changed = params.has("notrack") || params.has("track");
+            try {
+              if (params.has("notrack")) localStorage.setItem(KEY, "1");
+              if (params.has("track")) localStorage.removeItem(KEY);
+            } catch (e) {}
+            if (changed) {
+              // 印の付け外しに使ったパラメータは URL から消しておく
+              params.delete("notrack");
+              params.delete("track");
+              var query = params.toString();
+              history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+            }
+            var off = false;
+            try {
+              off = localStorage.getItem(KEY) === "1";
+            } catch (e) {}
+            if (changed) {
+              alert(off ? "このブラウザのアクセスを計測から除外しました。" : "このブラウザのアクセスの計測を再開しました。");
+            }
+            if (off) {
+              // GA 公式の停止フラグ。念のため立てておく
+              window["ga-disable-" + GA_ID] = true;
+              return;
+            }
+
+            // Google Analytics
+            var ga = document.createElement("script");
+            ga.async = true;
+            ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+            document.head.appendChild(ga);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag("js", new Date());
+            window.gtag("config", GA_ID);
+
+            // Microsoft Clarity（ヒートマップ）
+            (function (c, l, a, r, i, t, y) {
+              c[a] =
+                c[a] ||
+                function () {
+                  (c[a].q = c[a].q || []).push(arguments);
+                };
+              t = l.createElement(r);
+              t.async = 1;
+              t.src = "https://www.clarity.ms/tag/" + i;
+              y = l.getElementsByTagName(r)[0];
+              y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", CLARITY_ID);
+          })();
         </script>
       )
     }
