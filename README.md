@@ -52,6 +52,19 @@ pnpm wrangler secret put ZOHO_REFRESH_TOKEN
 
 以前公開していた `https://visionary-mate.vercel.app` は、`vercel.json` の設定で今のサイトへ同じパスのまま恒久的に転送（308）しています。Vercel ではビルドをせず、転送だけを行います。
 
+## アクセス解析と自分のアクセスの除外
+
+- Google Analytics（測定 ID：`G-5015YP6RV0`）と Microsoft Clarity（ID：`znzcr0k8fj`）を使っています。どちらも本番だけで読み込み、手元の `pnpm dev` では計測しません。
+- GA のデータは、ストリーム名が「visionary-mate.vercel」のストリームに入ります（Vercel 時代の測定 ID をそのまま使っているため）。
+- 自分のアクセスを計測から外すには、そのブラウザで一度だけ `?notrack` を付けて開きます。
+  - 例：`https://visionary-mate.vmworks.workers.dev/?notrack`
+  - 「除外しました」と出れば完了です。以後そのブラウザでは GA も Clarity も読み込みません。回線が Wi-Fi でもモバイルでも同じです。
+  - 計測を再開するには `?track` を付けて開きます。
+  - 印はブラウザごとに localStorage に保存されます。端末やブラウザ（Safari / Chrome）ごとに開いてください。サイトデータを消したときは開き直します。プライベートブラウズでは残りません。
+- 自宅の回線は、GA の管理画面でも除外できます。
+  - 設定場所：管理 → データストリーム → タグ設定を行う → 内部トラフィックの定義
+  - 登録したあと、データフィルタ「Internal Traffic」を「有効」にします。
+
 ## microCMS の更新を反映するには
 
 記事ページは静的生成なので、microCMS で記事を公開・更新したら再ビルドが必要です。
