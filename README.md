@@ -55,7 +55,7 @@ pnpm wrangler secret put ZOHO_REFRESH_TOKEN
 ## アクセス解析と自分のアクセスの除外
 
 - Google Analytics（測定 ID：`G-5015YP6RV0`）と Microsoft Clarity（ID：`znzcr0k8fj`）を使っています。どちらも本番だけで読み込み、手元の `pnpm dev` では計測しません。
-- GA のデータは、ストリーム名が「visionary-mate.vercel」のストリームに入ります（Vercel 時代の測定 ID をそのまま使っているため）。
+- GA のデータは「visionary-mate」というストリームに入ります。Vercel 時代から同じ測定 ID を使っているので、それまでのデータとつながっています。
 - 自分のアクセスを計測から外すには、そのブラウザで一度だけ `?notrack` を付けて開きます。
   - 例：`https://visionary-mate.vmworks.workers.dev/?notrack`
   - 「除外しました」と出れば完了です。以後そのブラウザでは GA も Clarity も読み込みません。回線が Wi-Fi でもモバイルでも同じです。
