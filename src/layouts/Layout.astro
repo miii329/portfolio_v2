@@ -9,6 +9,7 @@ import barlow700 from "@fontsource/barlow-condensed/files/barlow-condensed-latin
 import Header from "@/components/Header/Header.astro";
 import Footer from "@/components/Footer";
 import { getLang, switchLangPath, useTranslations } from "@/i18n";
+import { breadcrumb, siteGraph, toJsonLd } from "@/libs/structuredData";
 
 type OgImage = { url: string; width: number; height: number; alt: string };
 
@@ -18,11 +19,13 @@ type Props = {
   description?: string;
   ogImage?: OgImage;
   ogType?: "website" | "article";
+  /** ページ固有の構造化データ（記事・制作実績など）。サイト共通のものとパンくずは自動で入る */
+  jsonLd?: Record<string, unknown>[];
 };
 
 const SITE_NAME = "Visionary Mate";
 
-const { title, description, ogImage, ogType = "website" } = Astro.props;
+const { title, description, ogImage, ogType = "website", jsonLd = [] } = Astro.props;
 
 // 言語は URL で決まる（/en/... なら英語）
 const lang = getLang(Astro.url);
@@ -46,6 +49,9 @@ const image: OgImage = ogImage ?? {
   height: 630,
   alt: "Visionary Mate OGP",
 };
+const site = Astro.site ?? new URL(Astro.url.origin);
+const crumbs = breadcrumb(site, Astro.url.pathname, lang, title);
+const structuredData = toJsonLd([...siteGraph(site, lang), ...(crumbs ? [crumbs] : []), ...jsonLd]);
 const GA_ID = "G-5015YP6RV0";
 const CLARITY_ID = "znzcr0k8fj";
 ---
@@ -85,6 +91,8 @@ const CLARITY_ID = "znzcr0k8fj";
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={twitterDescription} />
     <meta name="twitter:image" content={image.url} />
+
+    <script type="application/ld+json" set:html={structuredData} />
 
     <slot name="head" />
 
