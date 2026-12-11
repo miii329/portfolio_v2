@@ -23,7 +23,7 @@ const { contents: news } = await getNewsList({ limit: NEWS_LIST_LIMIT, q });
 <Layout>
   <section class={styles.news}>
     <div class={`inner ${styles.news_content}`}>
-      <h2 class={`${styles.news_title} font-barlow`}>News</h2>
+      <h1 class={`${styles.news_title} font-barlow`}>News</h1>
       <SearchField client:load defaultQuery={q} lang={lang} />
       <div class={styles2.news_base}>
         {news.length === 0 ? <p>{t("news.noResults")}</p> : <NewsList news={news} noImage={noImage} lang={lang} />}

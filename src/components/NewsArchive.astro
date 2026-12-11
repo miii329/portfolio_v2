@@ -26,7 +26,7 @@ const { news, totalCount, current } = Astro.props;
 <section class={styles.news}>
   <div class={`inner ${styles.news_content}`}>
     <SlideIn>
-      <h2 class={`${styles.news_title} font-barlow`}>News</h2>
+      <h1 class={`${styles.news_title} font-barlow`}>News</h1>
       <SearchField client:load lang={lang} />
     </SlideIn>
     <SlideIn delay={0.8}>
