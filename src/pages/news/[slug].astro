@@ -8,6 +8,7 @@ import Date from "@/components/Date";
 import { getAllNews, type News } from "@/libs/microcms";
 import { cmsImage } from "@/libs/image";
 import { noImageSrc } from "@/libs/assets";
+import { articleData } from "@/libs/structuredData";
 import { getLang, localizePath, useTranslations } from "@/i18n";
 
 const lang = getLang(Astro.url);
@@ -26,6 +27,7 @@ const fill = "position: absolute; inset: 0; width: 100%; height: 100%; object-fi
 
 <Layout
   title={article.title}
+  jsonLd={[articleData(Astro.site ?? Astro.url, Astro.url, article)]}
   description={description}
   ogType="article"
   ogImage={article.thumbnail && {
