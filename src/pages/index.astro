@@ -83,16 +83,16 @@ const concepts = copy.concepts;
 
 const products = [
   {
-    name: "Find Good",
-    url: "https://find-good.vmworks.workers.dev",
-    image: "/image/products/find-good.png",
-    text: copy.products["Find Good"],
-  },
-  {
     name: "KnowMe",
     url: "https://know-me.vmworks.workers.dev",
     image: "/image/products/know-me.png",
     text: copy.products.KnowMe,
+  },
+  {
+    name: "Find Good",
+    url: "https://find-good.vmworks.workers.dev",
+    image: "/image/products/find-good.png",
+    text: copy.products["Find Good"],
   },
 ];
 ---
@@ -101,16 +101,17 @@ const products = [
   <div>
     <section class={`inner ${styles.fv}`}>
       <div class={styles.fv_content}>
-        <h1 class={`${styles.fv_title} font-barlow leading-[1]`}>
+        <div class={`${styles.fv_title} font-barlow font-bold leading-[1]`} aria-hidden="true">
           <SplitText text="Visionary" delayOffset={0.3} />
           <br />
           <SplitText text="Mate" delayOffset={0.8} />
-        </h1>
-        <p class={styles.fv_subtitle + " mt-[16px]!"}>
+        </div>
+        <h1 class={styles.fv_subtitle + " font-normal mt-[16px]!"}>
+          <span class="sr-only">Visionary Mate | </span>
           {copy.fvSubtitle[0]}
           <br class="sm:hidden" />
           {copy.fvSubtitle[1]}
-        </p>
+        </h1>
         <div class={styles.fv_lead}>
           <p class="whitespace-nowrap">{copy.fvLead[0]}</p>
           <p class="whitespace-nowrap">{copy.fvLead[1]}</p>
