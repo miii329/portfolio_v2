@@ -37,7 +37,7 @@ export const ui = {
     "lang.switch": "言語を切り替える",
 
     "meta.description":
-      "デザインも実装もできるエンジニアが、Web制作・LP制作・アプリ開発をお手伝いします。窓口はひとつ。企画から保守運用まで一貫して対応するので、伝言や確認の手間が少なく、スムーズに形にできます。",
+      "デザインも実装もできるエンジニアが、Web制作・LP制作・アプリ開発をお手伝いします。企画から保守運用まで一貫して対応するので、伝言や確認の手間が少なく、スムーズに形にできます。",
     "meta.twitterDescription":
       "デザインも実装もできるエンジニアが、Web制作・LP制作・アプリ開発をお手伝いします。",
 
@@ -81,7 +81,7 @@ export const ui = {
     "lang.switch": "Switch language",
 
     "meta.description":
-      "An engineer who designs and builds, helping with websites, landing pages and apps. One point of contact from planning to maintenance means less back-and-forth and a smoother path to launch.",
+      "An engineer who designs and builds, helping with websites, landing pages and apps. Handling everything from planning to maintenance means less back-and-forth and a smoother path to launch.",
     "meta.twitterDescription": "An engineer who designs and builds websites, landing pages and apps.",
 
     "news.subtitle": "Updates",
