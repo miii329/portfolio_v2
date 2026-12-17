@@ -44,7 +44,7 @@ const metaDescription = description ?? DEFAULT_DESCRIPTION;
 const twitterDescription = description ?? DEFAULT_TWITTER_DESCRIPTION;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const image: OgImage = ogImage ?? {
-  url: new URL("/image/ogp.png", Astro.site).toString(),
+  url: new URL("/image/ogp.jpg", Astro.site).toString(),
   width: 1200,
   height: 630,
   alt: "Visionary Mate OGP",

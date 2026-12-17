@@ -37,9 +37,9 @@ export const ui = {
     "lang.switch": "言語を切り替える",
 
     "meta.description":
-      "デザイナー兼エンジニアとして、WEBサイト開発やアプリ開発を行っています。実務や個人開発を通して得た学びや気づきを整理し、記録・発信しています。",
+      "デザインも実装もできるエンジニアが、Web制作・LP制作・アプリ開発をお手伝いします。企画から保守運用まで一貫して対応するので、伝言や確認の手間が少なく、スムーズに形にできます。",
     "meta.twitterDescription":
-      "デザイナー兼エンジニアとして、WEBサイト開発やアプリ開発を行っています。",
+      "デザインも実装もできるエンジニアが、Web制作・LP制作・アプリ開発をお手伝いします。",
 
     "news.subtitle": "お知らせ",
     "news.backToList": "News一覧へ",
@@ -81,8 +81,8 @@ export const ui = {
     "lang.switch": "Switch language",
 
     "meta.description":
-      "Visionary Mate is a designer-engineer building websites and apps, and sharing what I learn from client work and personal projects.",
-    "meta.twitterDescription": "A designer-engineer building websites and apps.",
+      "An engineer who designs and builds, helping with websites, landing pages and apps. Handling everything from planning to maintenance means less back-and-forth and a smoother path to launch.",
+    "meta.twitterDescription": "An engineer who designs and builds websites, landing pages and apps.",
 
     "news.subtitle": "Updates",
     "news.backToList": "Back to News",

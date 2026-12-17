@@ -181,16 +181,11 @@
   padding-top: 160px;
 }
 
+/* 見出しと説明を上に置き、その下にサービスのカードを並べる */
 .products_layout {
   display: grid;
-  grid-template-columns: 30% 1fr;
-  gap: 40px;
-}
-
-.products_heading {
-  align-self: start;
-  position: sticky;
-  top: 120px;
+  grid-template-columns: 1fr;
+  gap: 48px;
 }
 
 .products_lead {
@@ -202,8 +197,15 @@
 
 .products_list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+}
+
+/* タブレット幅では 3 枚だと狭いので 2 列にする */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .products_list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .products_card {
@@ -342,10 +344,6 @@
   /* products */
   .products_layout {
     grid-template-columns: 1fr;
-  }
-
-  .products_heading {
-    position: static;
   }
 
   .products_list {

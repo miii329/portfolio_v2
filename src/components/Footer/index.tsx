@@ -23,6 +23,7 @@ const getColumns = (lang: Lang) => {
   {
     title: "Products",
     links: [
+      { label: "SongStash", href: "https://song.list-vm.workers.dev", external: true },
       { label: "KnowMe", href: "https://know-me.vmworks.workers.dev", external: true },
       { label: "Find Good", href: "https://find-good.vmworks.workers.dev", external: true },
     ],
