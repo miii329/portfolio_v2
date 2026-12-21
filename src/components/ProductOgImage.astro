@@ -1,0 +1,25 @@
+---
+import LocalImage from "./LocalImage.astro";
+interface Props { product: string; fallback: string; }
+const { product, fallback } = Astro.props;
+---
+
+<LocalImage src={fallback} alt="" width={480} height="252" data-product-og={`/api/product-og/${product}`} />
+
+<script>
+  // 固定画像を先に表示する。新しいOGP画像の読み込みに成功した場合だけ差し替える。
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const img = entry.target as HTMLImageElement;
+      observer.unobserve(img);
+      const current = new Image();
+      current.onload = () => {
+        img.removeAttribute("srcset");
+        img.src = current.src;
+      };
+      current.src = img.dataset.productOg!;
+    }
+  }, { rootMargin: "200px" });
+  document.querySelectorAll<HTMLImageElement>("img[data-product-og]").forEach((img) => observer.observe(img));
+</script>
