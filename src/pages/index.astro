@@ -4,7 +4,7 @@ import styles from "@/styles/pages/home.module.css";
 import NewsFeature from "@/components/NewsFeature/index.astro";
 import ClientList from "@/components/ClientList.astro";
 import SlideIn from "@/components/SlideIn.astro";
-import LocalImage from "@/components/LocalImage.astro";
+import ProductOgImage from "@/components/ProductOgImage.astro";
 import MarqueeText from "@/components/MarqueeText/index.astro";
 import SplitText from "@/components/SplitText";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -85,18 +85,21 @@ const concepts = copy.concepts;
 
 const products = [
   {
+    id: "song-stash",
     name: "SongStash",
     url: "https://song.list-vm.workers.dev",
     image: "/image/products/song-stash.png",
     text: copy.products.SongStash,
   },
   {
+    id: "know-me",
     name: "KnowMe",
     url: "https://know-me.vmworks.workers.dev",
     image: "/image/products/know-me.png",
     text: copy.products.KnowMe,
   },
   {
+    id: "find-good",
     name: "Find Good",
     url: "https://find-good.vmworks.workers.dev",
     image: "/image/products/find-good.png",
@@ -187,7 +190,7 @@ const products = [
                       class={styles.products_card}
                     >
                       <div class={styles.products_image}>
-                        <LocalImage src={product.image} alt="" width={480} height="252" />
+                        <ProductOgImage product={product.id} fallback={product.image} />
                       </div>
                       <div class={styles.products_body}>
                         <p class={`${styles.products_name} font-barlow`}>{product.name}</p>
